@@ -13,49 +13,90 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Background layers -->
+  <!-- Deep Midnight Sky & Ambient Glow -->
   <div class="sky-backdrop" aria-hidden="true"></div>
   <div class="aurora aurora-1" aria-hidden="true"></div>
   <div class="aurora aurora-2" aria-hidden="true"></div>
-  <canvas id="snowCanvas" aria-hidden="true"></canvas>
-  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
 
-  <!-- Floating controls -->
-  <div class="controls" aria-label="Điều khiển hiệu ứng">
-    <button id="musicBtn" class="pill-btn" type="button" aria-pressed="false" title="Bật/tắt nhạc Noel">
-      <span class="pill-icon">🎵</span>
-      <span class="pill-label">Nhạc: Tắt</span>
-    </button>
-    <button id="burstBtn" class="pill-btn" type="button" title="Bắn pháo hoa lấp lánh">
-      <span class="pill-icon">✨</span>
-      <span class="pill-label">Lấp lánh</span>
-    </button>
-    <button id="replayBtn" class="pill-btn" type="button" title="Xem lại hiệu ứng dựng cây thông">
-      <span class="pill-icon">🔄</span>
-      <span class="pill-label">Xem lại</span>
-    </button>
+  <!-- Parallax Snowfall & Starfield Canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Flying Santa & Reindeer Sleigh (glides behind treetop every 15-20s) -->
+  <div id="santaSleigh" class="santa-sleigh" aria-hidden="true">
+    <svg viewBox="0 0 260 72" class="santa-svg">
+      <defs>
+        <linearGradient id="sleighGold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffd56b" />
+          <stop offset="100%" stop-color="#e59b22" />
+        </linearGradient>
+        <linearGradient id="sleighRed" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#d62849" />
+          <stop offset="100%" stop-color="#7c1026" />
+        </linearGradient>
+      </defs>
+      <!-- Reins -->
+      <path d="M98 44 Q138 38 178 40" fill="none" stroke="rgba(255,224,130,0.65)" stroke-width="1.3" />
+      <!-- Lead Reindeer -->
+      <g class="reindeer" transform="translate(175, 16)">
+        <ellipse cx="32" cy="28" rx="14" ry="7.5" fill="#7f5233" />
+        <path d="M40 24 L47 14" stroke="#7f5233" stroke-width="5.5" stroke-linecap="round" />
+        <ellipse cx="50" cy="13" rx="6" ry="4.5" fill="#8f5d3b" />
+        <!-- Glowing Red Nose -->
+        <circle cx="56" cy="13.5" r="2.2" fill="#ff4d6d" />
+        <!-- Antlers -->
+        <path d="M48 9 L45 2 M46 5 L42 5 M50 9 L53 2" fill="none" stroke="#d4b08c" stroke-width="1.5" stroke-linecap="round" />
+        <!-- Legs -->
+        <path d="M22 33 L16 44 M27 33 L25 45 M39 33 L44 44 M42 32 L49 41" fill="none" stroke="#684127" stroke-width="2.6" stroke-linecap="round" />
+      </g>
+      <!-- Second Reindeer -->
+      <g class="reindeer" transform="translate(122, 20)">
+        <ellipse cx="32" cy="28" rx="13" ry="7" fill="#6e462b" />
+        <path d="M40 24 L46 15" stroke="#6e462b" stroke-width="5" stroke-linecap="round" />
+        <ellipse cx="49" cy="14" rx="5.5" ry="4.2" fill="#7d5032" />
+        <path d="M47 10 L45 3 M49 10 L52 3" fill="none" stroke="#c8a27c" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M22 33 L18 44 M27 33 L26 44 M38 33 L43 43 M41 32 L47 40" fill="none" stroke="#5b3821" stroke-width="2.4" stroke-linecap="round" />
+      </g>
+      <!-- Sleigh & Santa -->
+      <g transform="translate(8, 12)">
+        <!-- Runners -->
+        <path d="M8 46 Q46 52 88 46 Q96 44 98 38" fill="none" stroke="url(#sleighGold)" stroke-width="3" stroke-linecap="round" />
+        <path d="M24 47 L24 40 M68 47 L68 40" stroke="url(#sleighGold)" stroke-width="2.5" />
+        <!-- Sleigh body -->
+        <path d="M12 24 C14 42, 34 44, 78 42 C84 42, 88 34, 84 26 L68 28 C58 34, 34 32, 24 22 Z" fill="url(#sleighRed)" stroke="url(#sleighGold)" stroke-width="1.8" />
+        <!-- Gift sack -->
+        <circle cx="34" cy="22" r="10" fill="#a8203e" />
+        <!-- Santa -->
+        <circle cx="56" cy="22" r="8" fill="#d62849" />
+        <circle cx="56" cy="13" r="5" fill="#ffd8be" />
+        <path d="M51 15 Q56 22 61 15" fill="#ffffff" />
+        <path d="M51 11 Q56 3 62 11 Z" fill="#d62849" />
+        <circle cx="62" cy="10" r="2" fill="#ffffff" />
+      </g>
+    </svg>
   </div>
 
-  <!-- Main scene -->
+  <!-- Additive Sparkles, Santa Trail & Floating Hearts Canvas -->
+  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Main Scene -->
   <main class="scene">
     <header class="hero-header">
       <p class="subtitle-badge">❄️ Mùa Giáng Sinh An Lành ❄️</p>
       <h1 class="merry-title">Merry Christmas</h1>
-      <p class="hero-note">Chạm vào ngôi sao sáng nhất hoặc các bé mèo trên cây thông nhé ✨</p>
+      <p class="hero-note">Chạm ngôi sao, các khung ảnh kỷ niệm hoặc cho hai bé mèo ăn nhé ✨</p>
     </header>
 
     <section class="tree-stage" aria-label="Cây thông Noel lấp lánh">
-      <!-- Warm glow behind tree -->
       <div class="tree-aura" aria-hidden="true"></div>
 
-      <!-- The Brightest Star (Girl's Photo) -->
+      <!-- Crystal Star Topper (Girl's Photo) -->
       <button
         id="starTopper"
         class="star-topper"
         type="button"
         data-modal-img="assets/star-girl.jpg"
-        data-modal-title="Ngôi Sao Sáng Nhất Đêm Noel ⭐"
-        data-modal-desc="Giữa bầu trời Giáng Sinh lấp lánh, bạn chính là ngôi sao rực rỡ và dễ thương nhất trên đỉnh cây thông này đó! Chúc bạn một mùa Noel thật ấm áp, vui vẻ và luôn tỏa sáng nhé 💖✨"
+        data-modal-title="Ngôi Sao Pha Lê Sáng Nhất ⭐"
+        data-modal-desc="Giữa bầu trời Giáng Sinh lấp lánh, bạn chính là ngôi sao rực rỡ và dễ thương nhất trên đỉnh cây thông này đó! Chúc bạn một mùa Noel thật ấm áp, bình an và luôn tỏa sáng nhé 💖✨"
         aria-label="Ngôi sao sáng nhất trên đỉnh cây thông"
       >
         <span class="star-rays" aria-hidden="true"></span>
@@ -63,19 +104,22 @@
         <span class="star-shape" aria-hidden="true">
           <svg viewBox="0 0 120 120" class="star-svg">
             <defs>
-              <radialGradient id="starGrad" cx="50%" cy="45%" r="55%">
-                <stop offset="0%" stop-color="#fffef0" />
-                <stop offset="45%" stop-color="#ffe066" />
-                <stop offset="100%" stop-color="#ffaa2b" />
+              <radialGradient id="crystalStarGrad" cx="50%" cy="42%" r="58%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="35%" stop-color="#fff2a8" />
+                <stop offset="72%" stop-color="#ffd15c" />
+                <stop offset="100%" stop-color="#e59a24" />
               </radialGradient>
             </defs>
             <path
-              d="M60 4 L74 38 L111 40 L82 63 L92 99 L60 79 L28 99 L38 63 L9 40 L46 38 Z"
-              fill="url(#starGrad)"
-              stroke="#fff8cc"
+              d="M60 3 L74 37 L112 39 L82 62 L92 99 L60 79 L28 99 L38 62 L8 39 L46 37 Z"
+              fill="url(#crystalStarGrad)"
+              stroke="#fffbe6"
               stroke-width="2.5"
               stroke-linejoin="round"
             />
+            <!-- Crystal facets -->
+            <path d="M60 3 L60 60 L74 37 Z M60 60 L112 39 L82 62 Z M60 60 L28 99 L38 62 Z" fill="rgba(255,255,255,0.28)" />
           </svg>
         </span>
         <span class="star-photo-ring">
@@ -87,43 +131,57 @@
         <span class="star-sparkle s4" aria-hidden="true">✧</span>
       </button>
 
-      <!-- Tree Body (SVG + Layered Ornaments) -->
+      <!-- Layered 7-Tier Luxury Tree Body -->
       <div class="tree-body">
-        <svg class="tree-svg" viewBox="0 0 420 520" role="img" aria-label="Cây thông Noel trang trí">
+        <svg class="tree-svg" viewBox="0 0 460 580" role="img" aria-label="Cây thông Noel sang trọng">
           <defs>
-            <!-- Evergreen tier gradients -->
-            <linearGradient id="tierGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#38b87c" />
-              <stop offset="55%" stop-color="#1d8556" />
-              <stop offset="100%" stop-color="#0f5738" />
+            <!-- Deep Luxury Evergreen Gradients -->
+            <linearGradient id="pineDark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1d744c" />
+              <stop offset="55%" stop-color="#0e4a30" />
+              <stop offset="100%" stop-color="#062519" />
             </linearGradient>
-            <linearGradient id="tierGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#31a870" />
-              <stop offset="55%" stop-color="#18764b" />
-              <stop offset="100%" stop-color="#0c4c30" />
+            <linearGradient id="pineMid" x1="10%" y1="0%" x2="90%" y2="100%">
+              <stop offset="0%" stop-color="#258859" />
+              <stop offset="52%" stop-color="#12583a" />
+              <stop offset="100%" stop-color="#072d1e" />
             </linearGradient>
-            <linearGradient id="tierGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#2a9965" />
-              <stop offset="55%" stop-color="#146741" />
-              <stop offset="100%" stop-color="#0a4128" />
-            </linearGradient>
-            <linearGradient id="tierGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#238a5a" />
-              <stop offset="60%" stop-color="#105938" />
-              <stop offset="100%" stop-color="#083621" />
+            <linearGradient id="pineTop" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#2e9c68" />
+              <stop offset="55%" stop-color="#166844" />
+              <stop offset="100%" stop-color="#0a3926" />
             </linearGradient>
             <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#5c3522" />
-              <stop offset="45%" stop-color="#8b5336" />
-              <stop offset="100%" stop-color="#4a2919" />
+              <stop offset="0%" stop-color="#3c2114" />
+              <stop offset="45%" stop-color="#6d3e27" />
+              <stop offset="100%" stop-color="#2b160c" />
             </linearGradient>
-            <linearGradient id="garlandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ffe78a" />
-              <stop offset="50%" stop-color="#ff9ec4" />
-              <stop offset="100%" stop-color="#ffe78a" />
+            <!-- 3D Glass Bauble Gradients -->
+            <radialGradient id="glassRuby" cx="34%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#ffd6e0" />
+              <stop offset="30%" stop-color="#d9264e" />
+              <stop offset="100%" stop-color="#5e091e" />
+            </radialGradient>
+            <radialGradient id="glassGold" cx="34%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#fffbe0" />
+              <stop offset="32%" stop-color="#f2b830" />
+              <stop offset="100%" stop-color="#7a4e06" />
+            </radialGradient>
+            <radialGradient id="glassPearl" cx="34%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="38%" stop-color="#cfe8ff" />
+              <stop offset="100%" stop-color="#527499" />
+            </radialGradient>
+            <linearGradient id="garlandGold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffe793" />
+              <stop offset="50%" stop-color="#fff6cf" />
+              <stop offset="100%" stop-color="#e5aa32" />
             </linearGradient>
-            <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <filter id="tierShadow" x="-15%" y="-15%" width="130%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#03100b" flood-opacity="0.58" />
+            </filter>
+            <filter id="ledGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -131,375 +189,378 @@
             </filter>
           </defs>
 
-          <!-- Tree trunk -->
+          <!-- Snowy Ground & Soft Shadow -->
+          <ellipse cx="230" cy="552" rx="158" ry="22" fill="rgba(215, 235, 255, 0.16)" />
+          <ellipse cx="230" cy="548" rx="115" ry="13" fill="rgba(4, 10, 22, 0.45)" />
+
+          <!-- Trunk -->
           <g class="tree-trunk">
-            <rect x="184" y="425" width="52" height="72" rx="10" fill="url(#trunkGrad)" />
-            <ellipse cx="210" cy="495" rx="95" ry="16" fill="rgba(255, 255, 255, 0.14)" />
+            <rect x="202" y="476" width="56" height="72" rx="10" fill="url(#trunkGrad)" />
           </g>
 
-          <!-- Tier 4 (Bottom) -->
-          <g class="tree-tier tier-4">
-            <path
-              d="M210 250 C145 315, 76 378, 38 430 C95 452, 152 442, 210 452 C268 442, 325 452, 382 430 C344 378, 275 315, 210 250 Z"
-              fill="url(#tierGrad4)"
-            />
-            <path
-              d="M46 426 Q85 442 125 432 Q168 446 210 436 Q252 446 295 432 Q335 442 374 426"
-              fill="none"
-              stroke="rgba(235, 248, 255, 0.5)"
-              stroke-width="6"
-              stroke-linecap="round"
-            />
+          <!-- 7 Layered Pine Tiers (Bottom to Top) -->
+          <g class="tree-tier tier-7" filter="url(#tierShadow)">
+            <path d="M230 355 C148 415, 64 468, 28 504 C82 522, 134 510, 180 520 C210 526, 250 526, 280 520 C326 510, 378 522, 432 504 C396 468, 312 415, 230 355 Z" fill="url(#pineDark)" />
+            <path d="M34 501 Q82 518 130 508 Q180 522 230 512 Q280 522 330 508 Q378 518 426 501" fill="none" stroke="rgba(235,248,255,0.58)" stroke-width="5.5" stroke-linecap="round" />
           </g>
 
-          <!-- Tier 3 -->
-          <g class="tree-tier tier-3">
-            <path
-              d="M210 175 C154 232, 98 286, 66 334 C115 352, 162 344, 210 352 C258 344, 305 352, 354 334 C322 286, 266 232, 210 175 Z"
-              fill="url(#tierGrad3)"
-            />
-            <path
-              d="M74 330 Q110 344 146 335 Q180 347 210 338 Q242 347 274 335 Q310 344 346 330"
-              fill="none"
-              stroke="rgba(235, 248, 255, 0.55)"
-              stroke-width="5.5"
-              stroke-linecap="round"
-            />
+          <g class="tree-tier tier-6" filter="url(#tierShadow)">
+            <path d="M230 296 C158 352, 84 402, 48 438 C98 456, 146 444, 190 454 C216 460, 244 460, 270 454 C314 444, 362 456, 412 438 C376 402, 302 352, 230 296 Z" fill="url(#pineMid)" />
+            <path d="M54 435 Q98 452 142 442 Q186 455 230 445 Q274 455 318 442 Q362 452 406 435" fill="none" stroke="rgba(235,248,255,0.62)" stroke-width="5" stroke-linecap="round" />
           </g>
 
-          <!-- Tier 2 -->
-          <g class="tree-tier tier-2">
-            <path
-              d="M210 105 C166 154, 122 198, 96 240 C138 256, 174 248, 210 255 C246 248, 282 256, 324 240 C298 198, 254 154, 210 105 Z"
-              fill="url(#tierGrad2)"
-            />
-            <path
-              d="M104 236 Q135 248 166 240 Q190 250 210 243 Q232 250 256 240 Q286 248 316 236"
-              fill="none"
-              stroke="rgba(235, 248, 255, 0.6)"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
+          <g class="tree-tier tier-5" filter="url(#tierShadow)">
+            <path d="M230 238 C168 290, 102 336, 68 372 C112 388, 156 378, 194 386 C218 392, 242 392, 266 386 C304 378, 348 388, 392 372 C358 336, 292 290, 230 238 Z" fill="url(#pineDark)" />
+            <path d="M74 369 Q114 385 154 376 Q192 388 230 379 Q268 388 306 376 Q346 385 386 369" fill="none" stroke="rgba(235,248,255,0.64)" stroke-width="4.8" stroke-linecap="round" />
           </g>
 
-          <!-- Tier 1 (Top) -->
-          <g class="tree-tier tier-1">
-            <path
-              d="M210 38 C178 78, 148 118, 128 152 C158 165, 184 158, 210 164 C236 158, 262 165, 292 152 C272 118, 242 78, 210 38 Z"
-              fill="url(#tierGrad1)"
-            />
-            <path
-              d="M135 148 Q160 158 184 151 Q198 158 210 153 Q222 158 236 151 Q260 158 285 148"
-              fill="none"
-              stroke="rgba(235, 248, 255, 0.65)"
-              stroke-width="4.5"
-              stroke-linecap="round"
-            />
+          <g class="tree-tier tier-4" filter="url(#tierShadow)">
+            <path d="M230 182 C176 230, 122 272, 90 306 C130 320, 168 312, 200 320 C220 324, 240 324, 260 320 C292 312, 330 320, 370 306 C338 272, 284 230, 230 182 Z" fill="url(#pineMid)" />
+            <path d="M96 303 Q132 318 166 309 Q198 320 230 312 Q262 320 294 309 Q328 318 364 303" fill="none" stroke="rgba(235,248,255,0.66)" stroke-width="4.5" stroke-linecap="round" />
           </g>
 
-          <!-- Shimmering Garland Ribbons -->
-          <path
-            class="tree-garland g1"
-            d="M150 120 Q210 152 276 126"
-            fill="none"
-            stroke="url(#garlandGrad)"
-            stroke-width="4.5"
-            stroke-linecap="round"
-            stroke-dasharray="1 10"
-            filter="url(#softGlow)"
-          />
-          <path
-            class="tree-garland g2"
-            d="M114 205 Q210 248 310 208"
-            fill="none"
-            stroke="url(#garlandGrad)"
-            stroke-width="5"
-            stroke-linecap="round"
-            stroke-dasharray="1 11"
-            filter="url(#softGlow)"
-          />
-          <path
-            class="tree-garland g3"
-            d="M84 300 Q210 356 342 302"
-            fill="none"
-            stroke="url(#garlandGrad)"
-            stroke-width="5.5"
-            stroke-linecap="round"
-            stroke-dasharray="1 12"
-            filter="url(#softGlow)"
-          />
-          <path
-            class="tree-garland g4"
-            d="M54 398 Q210 460 368 396"
-            fill="none"
-            stroke="url(#garlandGrad)"
-            stroke-width="6"
-            stroke-linecap="round"
-            stroke-dasharray="1 13"
-            filter="url(#softGlow)"
-          />
+          <g class="tree-tier tier-3" filter="url(#tierShadow)">
+            <path d="M230 130 C186 172, 142 210, 114 242 C148 254, 180 248, 206 254 C222 258, 238 258, 254 254 C280 248, 312 254, 346 242 C318 210, 274 172, 230 130 Z" fill="url(#pineTop)" />
+            <path d="M120 239 Q152 252 180 245 Q206 254 230 247 Q254 254 280 245 Q308 252 340 239" fill="none" stroke="rgba(235,248,255,0.68)" stroke-width="4.2" stroke-linecap="round" />
+          </g>
 
-          <!-- Cute Baubles & Candy Accents -->
-          <g class="tree-bauble b1"><circle cx="175" cy="112" r="7" fill="#ff7aa8" /><circle cx="173" cy="109" r="2.2" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b2"><circle cx="246" cy="134" r="7.5" fill="#ffd166" /><circle cx="244" cy="131" r="2.2" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b3"><circle cx="212" cy="192" r="8.5" fill="#ff5d73" /><circle cx="209" cy="189" r="2.5" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b4"><circle cx="145" cy="285" r="8.5" fill="#ffd166" /><circle cx="142" cy="282" r="2.5" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b5"><circle cx="272" cy="272" r="9" fill="#8be9fd" /><circle cx="269" cy="269" r="2.5" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b6"><circle cx="210" cy="368" r="9.5" fill="#ff7aa8" /><circle cx="207" cy="365" r="2.8" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b7"><circle cx="105" cy="395" r="8" fill="#ffd166" /><circle cx="102" cy="392" r="2.2" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b8"><circle cx="318" cy="388" r="8.5" fill="#ff5d73" /><circle cx="315" cy="385" r="2.2" fill="#ffffff" opacity="0.8" /></g>
+          <g class="tree-tier tier-2" filter="url(#tierShadow)">
+            <path d="M230 82 C196 118, 162 152, 138 180 C166 190, 192 184, 212 190 C224 193, 236 193, 248 190 C268 184, 294 190, 322 180 C298 152, 264 118, 230 82 Z" fill="url(#pineMid)" />
+            <path d="M144 177 Q170 188 194 182 Q212 189 230 184 Q248 189 266 182 Q290 188 316 177" fill="none" stroke="rgba(235,248,255,0.7)" stroke-width="4" stroke-linecap="round" />
+          </g>
 
-          <!-- Twinkling Fairy Lights -->
+          <g class="tree-tier tier-1" filter="url(#tierShadow)">
+            <path d="M230 34 C206 66, 182 96, 164 122 C186 130, 208 126, 230 132 C252 126, 274 130, 296 122 C278 96, 254 66, 230 34 Z" fill="url(#pineTop)" />
+            <path d="M170 119 Q192 128 212 123 Q230 128 248 123 Q268 128 290 119" fill="none" stroke="rgba(235,248,255,0.75)" stroke-width="3.6" stroke-linecap="round" />
+          </g>
+
+          <!-- Warm Golden Garlands -->
+          <path class="tree-garland g1" d="M168 114 Q230 144 292 118" fill="none" stroke="url(#garlandGold)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 9" filter="url(#ledGlow)" />
+          <path class="tree-garland g2" d="M138 176 Q230 216 322 180" fill="none" stroke="url(#garlandGold)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 10" filter="url(#ledGlow)" />
+          <path class="tree-garland g3" d="M108 258 Q230 306 352 260" fill="none" stroke="url(#garlandGold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11" filter="url(#ledGlow)" />
+          <path class="tree-garland g4" d="M78 352 Q230 408 382 354" fill="none" stroke="url(#garlandGold)" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="1 12" filter="url(#ledGlow)" />
+          <path class="tree-garland g5" d="M46 462 Q230 526 414 460" fill="none" stroke="url(#garlandGold)" stroke-width="4.8" stroke-linecap="round" stroke-dasharray="1 13" filter="url(#ledGlow)" />
+
+          <!-- Glossy Glass Baubles -->
+          <g class="tree-bauble"><circle cx="204" cy="108" r="7.5" fill="url(#glassRuby)" /><ellipse cx="201" cy="105" rx="2.5" ry="1.4" fill="#fff" opacity="0.7" /></g>
+          <g class="tree-bauble"><circle cx="258" cy="112" r="7.5" fill="url(#glassGold)" /><ellipse cx="255" cy="109" rx="2.5" ry="1.4" fill="#fff" opacity="0.7" /></g>
+          <g class="tree-bauble"><circle cx="230" cy="182" r="9" fill="url(#glassPearl)" /><ellipse cx="227" cy="178" rx="3" ry="1.6" fill="#fff" opacity="0.75" /></g>
+          <g class="tree-bauble"><circle cx="176" cy="242" r="8.5" fill="url(#glassGold)" /><ellipse cx="173" cy="238" rx="2.8" ry="1.5" fill="#fff" opacity="0.7" /></g>
+          <g class="tree-bauble"><circle cx="286" cy="244" r="8.5" fill="url(#glassRuby)" /><ellipse cx="283" cy="240" rx="2.8" ry="1.5" fill="#fff" opacity="0.7" /></g>
+          <g class="tree-bauble"><circle cx="230" cy="322" r="10" fill="url(#glassRuby)" /><ellipse cx="226" cy="318" rx="3.2" ry="1.8" fill="#fff" opacity="0.75" /></g>
+          <g class="tree-bauble"><circle cx="144" cy="378" r="9" fill="url(#glassPearl)" /><ellipse cx="141" cy="374" rx="2.8" ry="1.6" fill="#fff" opacity="0.7" /></g>
+          <g class="tree-bauble"><circle cx="316" cy="376" r="9" fill="url(#glassGold)" /><ellipse cx="313" cy="372" rx="2.8" ry="1.6" fill="#fff" opacity="0.7" /></g>
+          <g class="tree-bauble"><circle cx="230" cy="442" r="10.5" fill="url(#glassGold)" /><ellipse cx="226" cy="437" rx="3.4" ry="1.8" fill="#fff" opacity="0.75" /></g>
+          <g class="tree-bauble"><circle cx="96" cy="480" r="9.5" fill="url(#glassRuby)" /><ellipse cx="93" cy="476" rx="3" ry="1.6" fill="#fff" opacity="0.7" /></g>
+          <g class="tree-bauble"><circle cx="364" cy="478" r="9.5" fill="url(#glassPearl)" /><ellipse cx="361" cy="474" rx="3" ry="1.6" fill="#fff" opacity="0.7" /></g>
+
+          <!-- Wine-Red Velvet Bows -->
+          <g class="velvet-bow" transform="translate(230, 148)">
+            <path d="M0 0 C-14 -10, -18 6, 0 4 C18 6, 14 -10, 0 0 Z" fill="#9e193d" stroke="#d4456c" stroke-width="0.8" />
+            <path d="M-2 3 L-8 16 M2 3 L8 16" stroke="#80112f" stroke-width="3" stroke-linecap="round" />
+            <circle cx="0" cy="2" r="3.2" fill="#c2254f" />
+          </g>
+          <g class="velvet-bow" transform="translate(172, 312)">
+            <path d="M0 0 C-13 -9, -17 6, 0 4 C17 6, 13 -9, 0 0 Z" fill="#9e193d" stroke="#d4456c" stroke-width="0.8" />
+            <path d="M-2 3 L-7 14 M2 3 L7 14" stroke="#80112f" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="0" cy="2" r="3" fill="#c2254f" />
+          </g>
+          <g class="velvet-bow" transform="translate(288, 312)">
+            <path d="M0 0 C-13 -9, -17 6, 0 4 C17 6, 13 -9, 0 0 Z" fill="#9e193d" stroke="#d4456c" stroke-width="0.8" />
+            <path d="M-2 3 L-7 14 M2 3 L7 14" stroke="#80112f" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="0" cy="2" r="3" fill="#c2254f" />
+          </g>
+
+          <!-- Warm Golden LED Fairy Lights (populated by app.js) -->
           <g id="fairyLights"></g>
         </svg>
 
-        <!-- Featured Girl + Cat Selfie Ornament (Upper Center) -->
-        <button
-          class="cat-ornament ornament-hero"
-          type="button"
-          data-modal-img="assets/girl-cat.jpg"
-          data-modal-title="Hai Bạn Đáng Yêu Nhất Cây Thông 💖🐾"
-          data-modal-desc="Khoảnh khắc cưng xỉu cùng bé mèo tai cụp! Chúc hai bạn lúc nào cũng vui vẻ, quấn quýt và ấm áp bên nhau suốt mùa Noel nha ✨"
-          aria-label="Xem ảnh bạn nữ và bé mèo"
-        >
-          <span class="ornament-hook" aria-hidden="true"></span>
-          <span class="ornament-bow" aria-hidden="true">🎀</span>
-          <span class="ornament-frame frame-hero">
-            <img src="assets/girl-cat.jpg" alt="Bạn nữ và bé mèo" />
-          </span>
-        </button>
+        <!-- 12 Luxury Gold Medallion Photo Ornaments -->
+        <div id="medallionLayer" class="medallion-layer">
+          <button class="cat-ornament med-1" type="button" data-modal-img="assets/girl-cat.jpg" data-modal-title="Hai Bạn Đáng Yêu Nhất Cây Thông 💖🐾" data-modal-desc="Khoảnh khắc cưng xỉu cùng bé mèo tai cụp! Chúc hai bạn luôn vui vẻ và ấm áp bên nhau suốt mùa Noel nha ✨">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame frame-hero"><img src="assets/girl-cat.jpg" alt="Bạn nữ và bé mèo" /></span>
+          </button>
 
-        <!-- Cute Cat Photo Ornaments hung symmetrically on the tree -->
-        <button
-          class="cat-ornament cat-pos-1"
-          type="button"
-          data-modal-img="assets/cat-1.jpg"
-          data-modal-title="Bé Mèo Nằm Ngửa Đón Noel 🐾"
-          data-modal-desc="Meow~ Bé mèo nằm khoe bụng mềm xỉu này cũng chúc bạn một mùa Giáng Sinh thật ngọt ngào và nhiều cá ngon nha! 🐟🎄"
-          aria-label="Xem ảnh bé mèo 1 trên cây thông"
-        >
-          <span class="ornament-hook" aria-hidden="true"></span>
-          <span class="ornament-bow" aria-hidden="true">🎀</span>
-          <span class="ornament-frame">
-            <img src="assets/cat-1.jpg" alt="Bé mèo dễ thương 1" />
-          </span>
-        </button>
+          <button class="cat-ornament med-2" type="button" data-modal-img="assets/cat-1.jpg" data-modal-title="Bé Mèo Nằm Ngửa Đón Noel 🐾" data-modal-desc="Meow~ Bé mèo nằm khoe bụng mềm xỉu này cũng chúc bạn một mùa Giáng Sinh thật ngọt ngào! 🐟🎄">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame"><img src="assets/cat-1.jpg" alt="Bé mèo dễ thương 1" /></span>
+          </button>
 
-        <button
-          class="cat-ornament cat-pos-2"
-          type="button"
-          data-modal-img="assets/cat-2.jpg"
-          data-modal-title="Bé Mèo Áo Xanh Ngồi Ghế 🌸"
-          data-modal-desc="Lên đồ áo xanh ngồi đệm hoa sẵn sàng đi chơi Noel rồi nè! Cưng quá trời luôn á 🐱💙"
-          aria-label="Xem ảnh bé mèo 2 trên cây thông"
-        >
-          <span class="ornament-hook" aria-hidden="true"></span>
-          <span class="ornament-bow" aria-hidden="true">🎀</span>
-          <span class="ornament-frame">
-            <img src="assets/cat-2.jpg" alt="Bé mèo dễ thương 2" />
-          </span>
-        </button>
+          <button class="cat-ornament med-3" type="button" data-modal-img="assets/cat-2.jpg" data-modal-title="Bé Mèo Áo Xanh Ngồi Ghế 🌸" data-modal-desc="Lên đồ áo xanh ngồi đệm hoa sẵn sàng đi chơi Noel rồi nè! Cưng quá trời luôn á 🐱💙">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame"><img src="assets/cat-2.jpg" alt="Bé mèo dễ thương 2" /></span>
+          </button>
 
-        <button
-          class="cat-ornament cat-pos-3"
-          type="button"
-          data-modal-img="assets/cat-3.jpg"
-          data-modal-title="Bé Mèo Ngồi Tựa Tường Ngước Nhìn 🌟"
-          data-modal-desc="Đang ngước lên ngắm ngôi sao sáng nhất trên đỉnh cây thông đó hả bé ơi? 🐾✨"
-          aria-label="Xem ảnh bé mèo 3 trên cây thông"
-        >
-          <span class="ornament-hook" aria-hidden="true"></span>
-          <span class="ornament-bow" aria-hidden="true">🎀</span>
-          <span class="ornament-frame">
-            <img src="assets/cat-3.jpg" alt="Bé mèo dễ thương 3" />
-          </span>
-        </button>
+          <button class="cat-ornament med-4" type="button" data-modal-img="assets/cat-3.jpg" data-modal-title="Bé Mèo Ngồi Tựa Tường Ngước Nhìn 🌟" data-modal-desc="Đang ngước lên ngắm ngôi sao sáng nhất trên đỉnh cây thông đó hả bé ơi? 🐾✨">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame"><img src="assets/cat-3.jpg" alt="Bé mèo dễ thương 3" /></span>
+          </button>
 
-        <button
-          class="cat-ornament cat-pos-4"
-          type="button"
-          data-modal-img="assets/cat-6.jpg"
-          data-modal-title="Bé Mèo Tai Cụp Ngồi Ngoan 👀"
-          data-modal-desc="Đôi mắt tròn xoe ngồi chờ quà Ông Già Noel nè! Ngoan thế này chắc chắn có nhiều pate lắm đây 🎁🐱"
-          aria-label="Xem ảnh bé mèo 4 trên cây thông"
-        >
-          <span class="ornament-hook" aria-hidden="true"></span>
-          <span class="ornament-bow" aria-hidden="true">🎀</span>
-          <span class="ornament-frame frame-crop">
-            <img src="assets/cat-6.jpg" alt="Bé mèo dễ thương 4" />
-          </span>
-        </button>
+          <button class="cat-ornament med-5" type="button" data-modal-img="assets/cat-6.jpg" data-modal-title="Bé Mèo Tai Cụp Ngồi Ngoan 👀" data-modal-desc="Đôi mắt tròn xoe ngồi chờ quà Ông Già Noel nè! Ngoan thế này chắc chắn có nhiều pate lắm đây 🎁🐱">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame frame-crop"><img src="assets/cat-6.jpg" alt="Bé mèo dễ thương 4" /></span>
+          </button>
 
-        <button
-          class="cat-ornament cat-pos-5"
-          type="button"
-          data-modal-img="assets/cat-4.jpg"
-          data-modal-title="Bé Mèo Duỗi Người Phơi Nắng ☀️"
-          data-modal-desc="Nằm ườn giữa sàn đón nắng ấm mùa đông, nhìn cái tay duỗi ra cưng xỉu luôn! 🐾💛"
-          aria-label="Xem ảnh bé mèo 5 trên cây thông"
-        >
-          <span class="ornament-hook" aria-hidden="true"></span>
-          <span class="ornament-bow" aria-hidden="true">🎀</span>
-          <span class="ornament-frame">
-            <img src="assets/cat-4.jpg" alt="Bé mèo dễ thương 5" />
-          </span>
-        </button>
+          <button class="cat-ornament med-6" type="button" data-modal-img="assets/cat-4.jpg" data-modal-title="Bé Mèo Duỗi Người Phơi Nắng ☀️" data-modal-desc="Nằm ườn giữa sàn đón nắng ấm mùa đông, nhìn cái tay duỗi ra cưng xỉu luôn! 🐾💛">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame"><img src="assets/cat-4.jpg" alt="Bé mèo dễ thương 5" /></span>
+          </button>
 
-        <button
-          class="cat-ornament cat-pos-6"
-          type="button"
-          data-modal-img="assets/cat-5.jpg"
-          data-modal-title="Bé Mèo Nằm Dài Thư Giãn 🛋️"
-          data-modal-desc="Nằm dài chill chill đón Giáng Sinh cùng hai bạn nè! Meow meow Merry Christmas 🎄✨"
-          aria-label="Xem ảnh bé mèo 6 trên cây thông"
-        >
-          <span class="ornament-hook" aria-hidden="true"></span>
-          <span class="ornament-bow" aria-hidden="true">🎀</span>
-          <span class="ornament-frame frame-crop">
-            <img src="assets/cat-5.jpg" alt="Bé mèo dễ thương 6" />
-          </span>
-        </button>
+          <button class="cat-ornament med-7" type="button" data-modal-img="assets/cat-5.jpg" data-modal-title="Bé Mèo Nằm Dài Thư Giãn 🛋️" data-modal-desc="Nằm dài chill chill đón Giáng Sinh cùng hai bạn nè! Meow meow Merry Christmas 🎄✨">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame frame-crop"><img src="assets/cat-5.jpg" alt="Bé mèo dễ thương 6" /></span>
+          </button>
 
-        <!-- Cute Gift Boxes under the tree -->
-        <div class="gifts-row" aria-hidden="true">
-          <div class="gift gift-pink">
-            <span class="gift-lid"></span>
-            <span class="gift-ribbon-v"></span>
-            <span class="gift-bow">🎀</span>
-          </div>
-          <div class="gift gift-gold">
-            <span class="gift-lid"></span>
-            <span class="gift-ribbon-v"></span>
-            <span class="gift-bow">✨</span>
-          </div>
-          <div class="gift gift-mint">
-            <span class="gift-lid"></span>
-            <span class="gift-ribbon-v"></span>
-            <span class="gift-bow">🎀</span>
-          </div>
+          <button class="cat-ornament med-8" type="button" data-modal-img="assets/star-girl.jpg" data-modal-title="Nụ Cười Rạng Rỡ Mùa Đông ✨" data-modal-desc="Góc kỷ niệm nhỏ xinh lung linh giữa tán thông xanh, chúc bạn luôn vui tươi mỗi ngày! 💖">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame"><img src="assets/star-girl.jpg" alt="Kỷ niệm rạng rỡ" /></span>
+          </button>
+
+          <button class="cat-ornament med-9" type="button" data-modal-img="assets/cat-2.jpg" data-modal-title="Hoàng Thượng Sẵn Sàng Đón Quà 🎀" data-modal-desc="Đội quân mèo tai cụp chúc bạn một Giáng Sinh ngập tràn tiếng cười và niềm vui! 🐾">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame"><img src="assets/cat-2.jpg" alt="Mèo đón quà" /></span>
+          </button>
+
+          <button class="cat-ornament med-10" type="button" data-modal-img="assets/cat-1.jpg" data-modal-title="Boss Mèo Thư Thái ❄️" data-modal-desc="Thư giãn hết nấc cùng tuyết rơi lấp lánh bên cây thông Noel! ✨">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame"><img src="assets/cat-1.jpg" alt="Boss mèo thư thái" /></span>
+          </button>
+
+          <button class="cat-ornament med-11" type="button" data-modal-img="assets/girl-cat.jpg" data-modal-title="Kỷ Niệm Ấm Áp Bên Nhau 🎄" data-modal-desc="Những khoảnh khắc dịu dàng nhất được lưu giữ lấp lánh trên cây thông Noel! 💛">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame"><img src="assets/girl-cat.jpg" alt="Kỷ niệm ấm áp" /></span>
+          </button>
+
+          <button class="cat-ornament med-12" type="button" data-modal-img="assets/cat-3.jpg" data-modal-title="Ánh Mắt Chờ Đợi Ông Già Noel 🎅" data-modal-desc="Ngước nhìn bầu trời đêm chờ cỗ xe tuần lộc bay ngang qua đỉnh cây thông! 🌟">
+            <span class="ornament-hook" aria-hidden="true"></span>
+            <span class="ornament-cap" aria-hidden="true"></span>
+            <span class="ornament-frame"><img src="assets/cat-3.jpg" alt="Mèo chờ Ông Già Noel" /></span>
+          </button>
         </div>
+
+        <!-- Luxury Gift Boxes under the tree -->
+        <div class="gifts-row" aria-hidden="true">
+          <div class="gift gift-pink"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-bow">🎀</span></div>
+          <div class="gift gift-gold"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-bow">✨</span></div>
+          <div class="gift gift-mint"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-bow">🎀</span></div>
+        </div>
+
+        <!-- Secret Gift Reward from Full Cats -->
+        <button id="secretGiftBtn" class="secret-gift-btn" type="button" hidden title="Mở hộp quà bí mật từ các bé mèo!">
+          🎁✨
+        </button>
       </div>
 
-      <!-- 2 Animated Striped Tabby Cats Running Around the Tree -->
-      <div id="runningCat1" class="running-cat" aria-hidden="true">
-        <svg viewBox="0 0 110 80" class="tabby-svg">
-          <!-- Striped wagging tail -->
-          <g class="cat-tail">
-            <path d="M22 44 Q6 34 10 18 Q13 10 20 14" fill="none" stroke="#857360" stroke-width="8" stroke-linecap="round" />
-            <path d="M14 34 Q10 31 11 26 M11 22 Q14 16 18 16" fill="none" stroke="#3c3127" stroke-width="3" stroke-linecap="round" />
-          </g>
-          <!-- Back legs -->
-          <g class="leg leg-back">
-            <ellipse cx="32" cy="64" rx="6" ry="10" fill="#776554" />
-            <ellipse cx="32" cy="72" rx="6" ry="3.5" fill="#ede4d8" />
-          </g>
-          <!-- Body -->
-          <ellipse cx="48" cy="48" rx="26" ry="16" fill="#8b7966" />
-          <ellipse cx="48" cy="54" rx="18" ry="9" fill="#d9cbb8" />
-          <!-- Tabby body stripes -->
-          <path d="M34 35 Q36 45 33 52 M44 33 Q46 44 43 52 M54 34 Q56 44 53 51" fill="none" stroke="#3c3127" stroke-width="3.5" stroke-linecap="round" />
-          <!-- Front legs -->
-          <g class="leg leg-front">
-            <ellipse cx="64" cy="64" rx="5.5" ry="10" fill="#8b7966" />
-            <ellipse cx="64" cy="72" rx="5.5" ry="3.5" fill="#ede4d8" />
-          </g>
-          <!-- Red festive collar + bell -->
-          <path d="M63 39 Q71 48 64 55" fill="none" stroke="#ff4d6d" stroke-width="4.5" stroke-linecap="round" />
-          <circle cx="69" cy="53" r="3.5" fill="#ffd166" />
-          <!-- Folded-ear tabby head -->
-          <g class="cat-head">
-            <ellipse cx="76" cy="34" rx="17" ry="15" fill="#94816d" />
-            <!-- Folded ears -->
-            <path d="M61 27 Q58 17 69 21 Z" fill="#6f5e4d" />
-            <path d="M84 21 Q94 17 91 27 Z" fill="#6f5e4d" />
-            <!-- Tabby M & cheek stripes -->
-            <path d="M71 23 L74 27 L76 23 L78 27 L81 23" fill="none" stroke="#3c3127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M62 34 L67 35 M85 35 L90 34" fill="none" stroke="#3c3127" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Muzzle -->
-            <ellipse cx="77" cy="40" rx="8" ry="6" fill="#efe6da" />
-            <!-- Big golden-green eyes -->
-            <circle cx="70" cy="33" r="4" fill="#d9c66a" />
-            <circle cx="83" cy="33" r="4" fill="#d9c66a" />
-            <circle cx="70.5" cy="33" r="2.2" fill="#1d1a18" />
-            <circle cx="83.5" cy="33" r="2.2" fill="#1d1a18" />
-            <circle cx="69.3" cy="31.8" r="1" fill="#ffffff" />
-            <circle cx="82.3" cy="31.8" r="1" fill="#ffffff" />
-            <!-- Cute pink nose -->
-            <polygon points="75,38 79,38 77,40.5" fill="#ff8fa3" />
-          </g>
-        </svg>
-      </div>
+      <!-- Interactive 2.5D/Chibi Tabby Cats Corner -->
+      <div id="catCorner" class="cat-corner">
+        <div class="cat-hud" id="catHud">
+          <span class="cat-hud-label">🐾 Độ vui vẻ:</span>
+          <div class="cat-meter"><div id="catMeterFill" class="cat-meter-fill" style="width: 30%;"></div></div>
+          <span id="catMeterText" class="cat-hud-pct">30%</span>
+        </div>
 
-      <div id="runningCat2" class="running-cat" aria-hidden="true">
-        <svg viewBox="0 0 110 80" class="tabby-svg">
-          <!-- Striped wagging tail -->
-          <g class="cat-tail">
-            <path d="M22 44 Q6 34 10 18 Q13 10 20 14" fill="none" stroke="#7c6d5c" stroke-width="8" stroke-linecap="round" />
-            <path d="M14 34 Q10 31 11 26 M11 22 Q14 16 18 16" fill="none" stroke="#352b22" stroke-width="3" stroke-linecap="round" />
-          </g>
-          <!-- Back legs -->
-          <g class="leg leg-back">
-            <ellipse cx="32" cy="64" rx="6" ry="10" fill="#6f6050" />
-            <ellipse cx="32" cy="72" rx="6" ry="3.5" fill="#ede4d8" />
-          </g>
-          <!-- Body -->
-          <ellipse cx="48" cy="48" rx="26" ry="16" fill="#827261" />
-          <ellipse cx="48" cy="54" rx="18" ry="9" fill="#d5c6b3" />
-          <!-- Tabby body stripes -->
-          <path d="M34 35 Q36 45 33 52 M44 33 Q46 44 43 52 M54 34 Q56 44 53 51" fill="none" stroke="#352b22" stroke-width="3.5" stroke-linecap="round" />
-          <!-- Front legs -->
-          <g class="leg leg-front">
-            <ellipse cx="64" cy="64" rx="5.5" ry="10" fill="#827261" />
-            <ellipse cx="64" cy="72" rx="5.5" ry="3.5" fill="#ede4d8" />
-          </g>
-          <!-- Blue collar + bell (like cat-2.jpg!) -->
-          <path d="M63 39 Q71 48 64 55" fill="none" stroke="#3b9eff" stroke-width="4.5" stroke-linecap="round" />
-          <circle cx="69" cy="53" r="3.5" fill="#ffd166" />
-          <!-- Folded-ear tabby head -->
-          <g class="cat-head">
-            <ellipse cx="76" cy="34" rx="17" ry="15" fill="#8b7a68" />
-            <path d="M61 27 Q58 17 69 21 Z" fill="#655647" />
-            <path d="M84 21 Q94 17 91 27 Z" fill="#655647" />
-            <path d="M71 23 L74 27 L76 23 L78 27 L81 23" fill="none" stroke="#352b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M62 34 L67 35 M85 35 L90 34" fill="none" stroke="#352b22" stroke-width="1.8" stroke-linecap="round" />
-            <ellipse cx="77" cy="40" rx="8" ry="6" fill="#efe6da" />
-            <circle cx="70" cy="33" r="4" fill="#d9c66a" />
-            <circle cx="83" cy="33" r="4" fill="#d9c66a" />
-            <circle cx="70.5" cy="33" r="2.2" fill="#1d1a18" />
-            <circle cx="83.5" cy="33" r="2.2" fill="#1d1a18" />
-            <circle cx="69.3" cy="31.8" r="1" fill="#ffffff" />
-            <circle cx="82.3" cy="31.8" r="1" fill="#ffffff" />
-            <polygon points="75,38 79,38 77,40.5" fill="#ff8fa3" />
-          </g>
-        </svg>
+        <button id="catInteractive1" class="chibi-cat chibi-cat-1" type="button" data-cat-id="1" title="Bấm để cho bé mèo khăn đỏ ăn!">
+          <span class="cat-dish" aria-hidden="true"></span>
+          <span class="cat-zzz" aria-hidden="true">💤</span>
+          <svg viewBox="0 0 120 96" class="chibi-svg">
+            <defs>
+              <linearGradient id="chibiFur1" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#9e8974" />
+                <stop offset="100%" stop-color="#6b5948" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="60" cy="87" rx="32" ry="6" fill="rgba(0,0,0,0.32)" />
+            <g class="chibi-tail">
+              <path d="M26 68 Q10 56 14 38 Q16 30 22 33" fill="none" stroke="#826f5d" stroke-width="8" stroke-linecap="round" />
+              <path d="M16 56 L13 50 M14 43 L17 37" stroke="#3c3026" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+            <g class="chibi-body">
+              <ellipse cx="58" cy="67" rx="26" ry="18" fill="url(#chibiFur1)" />
+              <ellipse cx="62" cy="72" rx="16" ry="11" fill="#efe5d8" />
+              <path d="M40 56 Q43 65 40 72 M50 53 Q53 63 50 71 M60 53 Q63 63 60 71" fill="none" stroke="#3c3026" stroke-width="3" stroke-linecap="round" />
+              <!-- Red scarf -->
+              <path d="M42 54 Q60 63 78 54" fill="none" stroke="#b81d4a" stroke-width="6" stroke-linecap="round" />
+              <circle cx="60" cy="60" r="3.6" fill="#ffd166" />
+              <!-- Paws -->
+              <ellipse cx="47" cy="82" rx="6.5" ry="4" fill="#f7efe6" />
+              <ellipse cx="72" cy="82" rx="6.5" ry="4" fill="#f7efe6" />
+            </g>
+            <g class="chibi-head">
+              <ellipse cx="60" cy="38" rx="24" ry="20" fill="#9c8772" />
+              <path d="M38 28 Q34 15 48 21 Z M82 28 Q86 15 72 21 Z" fill="#6b5948" />
+              <path d="M53 23 L57 28 L60 23 L63 28 L67 23" fill="none" stroke="#3c3026" stroke-width="2.2" stroke-linecap="round" />
+              <ellipse cx="60" cy="45" rx="11" ry="7.5" fill="#f5ede3" />
+              <g class="chibi-eyes">
+                <circle cx="50" cy="37" r="4.5" fill="#1e1a18" />
+                <circle cx="70" cy="37" r="4.5" fill="#1e1a18" />
+                <circle cx="48.5" cy="35.3" r="1.6" fill="#ffffff" />
+                <circle cx="68.5" cy="35.3" r="1.6" fill="#ffffff" />
+              </g>
+              <ellipse cx="44" cy="43" rx="3.8" ry="2" fill="rgba(255,140,165,0.55)" />
+              <ellipse cx="76" cy="43" rx="3.8" ry="2" fill="rgba(255,140,165,0.55)" />
+              <polygon points="58,42 62,42 60,44.5" fill="#ff8fa3" />
+              <path d="M56 46 Q58 48 60 45 Q62 48 64 46" fill="none" stroke="#5c493b" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+          </svg>
+        </button>
+
+        <button id="catInteractive2" class="chibi-cat chibi-cat-2" type="button" data-cat-id="2" title="Bấm để cho bé mèo khăn xanh ăn!">
+          <span class="cat-dish" aria-hidden="true"></span>
+          <span class="cat-zzz" aria-hidden="true">💤</span>
+          <svg viewBox="0 0 120 96" class="chibi-svg">
+            <defs>
+              <linearGradient id="chibiFur2" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#8d7b69" />
+                <stop offset="100%" stop-color="#5c4d3e" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="60" cy="87" rx="32" ry="6" fill="rgba(0,0,0,0.32)" />
+            <g class="chibi-tail">
+              <path d="M94 68 Q110 56 106 38 Q104 30 98 33" fill="none" stroke="#756453" stroke-width="8" stroke-linecap="round" />
+              <path d="M104 56 L107 50 M106 43 L103 37" stroke="#352a20" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+            <g class="chibi-body">
+              <ellipse cx="62" cy="67" rx="26" ry="18" fill="url(#chibiFur2)" />
+              <ellipse cx="58" cy="72" rx="16" ry="11" fill="#efe5d8" />
+              <path d="M58 53 Q55 63 58 71 M68 53 Q65 63 68 71 M78 56 Q75 65 78 72" fill="none" stroke="#352a20" stroke-width="3" stroke-linecap="round" />
+              <!-- Blue collar -->
+              <path d="M42 54 Q60 63 78 54" fill="none" stroke="#2f89fc" stroke-width="6" stroke-linecap="round" />
+              <circle cx="60" cy="60" r="3.6" fill="#ffd166" />
+              <ellipse cx="48" cy="82" rx="6.5" ry="4" fill="#f7efe6" />
+              <ellipse cx="73" cy="82" rx="6.5" ry="4" fill="#f7efe6" />
+            </g>
+            <g class="chibi-head">
+              <ellipse cx="60" cy="38" rx="24" ry="20" fill="#8b7967" />
+              <path d="M38 28 Q34 15 48 21 Z M82 28 Q86 15 72 21 Z" fill="#5c4d3e" />
+              <path d="M53 23 L57 28 L60 23 L63 28 L67 23" fill="none" stroke="#352a20" stroke-width="2.2" stroke-linecap="round" />
+              <ellipse cx="60" cy="45" rx="11" ry="7.5" fill="#f5ede3" />
+              <g class="chibi-eyes">
+                <circle cx="50" cy="37" r="4.5" fill="#1e1a18" />
+                <circle cx="70" cy="37" r="4.5" fill="#1e1a18" />
+                <circle cx="48.5" cy="35.3" r="1.6" fill="#ffffff" />
+                <circle cx="68.5" cy="35.3" r="1.6" fill="#ffffff" />
+              </g>
+              <ellipse cx="44" cy="43" rx="3.8" ry="2" fill="rgba(255,140,165,0.55)" />
+              <ellipse cx="76" cy="43" rx="3.8" ry="2" fill="rgba(255,140,165,0.55)" />
+              <polygon points="58,42 62,42 60,44.5" fill="#ff8fa3" />
+              <path d="M56 46 Q58 48 60 45 Q62 48 64 46" fill="none" stroke="#5c493b" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+          </svg>
+        </button>
       </div>
     </section>
 
     <footer class="wish-card">
-      <p class="wish-text">
+      <p id="wishDisplay" class="wish-text">
         Chúc bạn một mùa Giáng Sinh thật ấm áp, bình an và lúc nào cũng rạng rỡ như ngôi sao trên đỉnh cây thông nhé! 🎄💖🐾
       </p>
     </footer>
   </main>
 
+  <!-- Cat Food Tray (for Feed the Cats mini-game) -->
+  <div id="foodTray" class="food-tray" hidden aria-label="Khay thức ăn cho mèo">
+    <div class="food-tray-header">
+      <span>🐟 Chọn hoặc kéo món ăn tới chỗ mèo</span>
+      <button id="closeFoodTray" class="tray-close" type="button" aria-label="Đóng khay thức ăn">✕</button>
+    </div>
+    <div class="food-items">
+      <button class="food-item" type="button" draggable="true" data-food="🐟" data-food-name="Cá hồi" data-boost="25"><span>🐟</span><small>Cá hồi</small></button>
+      <button class="food-item" type="button" draggable="true" data-food="🥫" data-food-name="Pate" data-boost="30"><span>🥫</span><small>Pate</small></button>
+      <button class="food-item" type="button" draggable="true" data-food="🍪" data-food-name="Bánh cá" data-boost="20"><span>🍪</span><small>Bánh cá</small></button>
+      <button class="food-item" type="button" draggable="true" data-food="🥛" data-food-name="Sữa ấm" data-boost="25"><span>🥛</span><small>Sữa ấm</small></button>
+    </div>
+  </div>
+
+  <!-- Floating Crystal Star Control Menu (Bottom-Right) -->
+  <div class="star-menu-wrap" id="starMenuWrap">
+    <div id="starMenuCard" class="star-menu-card" hidden>
+      <button id="menuMusicBtn" class="menu-item" type="button">
+        <span class="menu-icon">🎵</span>
+        <span class="menu-text">Nhạc nền: <strong id="musicStateText">Tắt</strong></span>
+        <span id="equalizerBars" class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button id="menuFxBtn" class="menu-item" type="button">
+        <span class="menu-icon">✨</span>
+        <span class="menu-text">Hiệu ứng: <strong id="fxModeText">Nhẹ nhàng</strong></span>
+      </button>
+      <button id="menuFeedBtn" class="menu-item" type="button">
+        <span class="menu-icon">🐟</span>
+        <span class="menu-text">Cho Mèo Ăn</span>
+      </button>
+      <button id="menuMemoryBtn" class="menu-item" type="button">
+        <span class="menu-icon">💌</span>
+        <span class="menu-text">Gửi lời chúc / Thêm ảnh</span>
+      </button>
+      <button id="menuSlideshowBtn" class="menu-item" type="button">
+        <span class="menu-icon">🔄</span>
+        <span class="menu-text">Trình chiếu (Xem lại)</span>
+      </button>
+      <button id="menuSnapshotBtn" class="menu-item" type="button">
+        <span class="menu-icon">📸</span>
+        <span class="menu-text">Chụp ảnh kỷ niệm</span>
+      </button>
+    </div>
+
+    <button id="starMenuBtn" class="floating-star-btn" type="button" aria-expanded="false" title="Mở menu điều khiển">
+      <span class="crystal-btn-glow" aria-hidden="true"></span>
+      <span class="crystal-btn-icon">✦</span>
+    </button>
+  </div>
+
+  <!-- Snapshot Toast -->
+  <div id="snapshotToast" class="snapshot-toast" hidden>📸 Đã ẩn nút bấm — Bạn có thể chụp màn hình ngay nhé!</div>
+
   <!-- Photo Spotlight Modal -->
   <div id="photoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-card">
       <button id="modalClose" class="modal-close" type="button" aria-label="Đóng">✕</button>
-      <div class="modal-photo-wrap">
-        <img id="modalImg" src="" alt="" />
-      </div>
+      <div class="modal-photo-wrap"><img id="modalImg" src="" alt="" /></div>
       <h2 id="modalTitle" class="modal-title"></h2>
       <p id="modalDesc" class="modal-desc"></p>
     </div>
   </div>
 
-  <!-- Welcome Gift Overlay (unlocks gentle music box + sparkle burst) -->
+  <!-- Add Wish / Memory Modal -->
+  <div id="memoryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="memoryModalTitle" hidden>
+    <div class="modal-card memory-modal-card">
+      <button id="memoryClose" class="modal-close" type="button" aria-label="Đóng">✕</button>
+      <h2 id="memoryModalTitle" class="modal-title">💌 Gửi Lời Chúc &amp; Thêm Kỷ Niệm</h2>
+      <form id="memoryForm" class="memory-form">
+        <label class="form-label">
+          Lời chúc Giáng sinh (hiển thị dưới cây thông):
+          <textarea id="wishInput" rows="2" maxlength="160" placeholder="Ví dụ: Chúc bạn một mùa Noel thật ấm áp và hạnh phúc 💖"></textarea>
+        </label>
+        <label class="form-label">
+          Gắn thêm ảnh kỷ niệm lên cây (tùy chọn):
+          <input id="photoInput" type="file" accept="image/*" />
+        </label>
+        <label class="form-label">
+          Chú thích cho ảnh mới:
+          <input id="photoCaptionInput" type="text" maxlength="90" placeholder="Khoảnh khắc đáng yêu ✨" />
+        </label>
+        <button class="open-gift-btn" type="submit">Lưu vào cây thông 🎄✨</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Welcome Gift Overlay -->
   <div id="welcomeOverlay" class="welcome-overlay">
     <div class="welcome-card">
       <div class="welcome-icon">🎁✨</div>
       <h2>Có một cây thông Noel nhỏ dành cho bạn!</h2>
-      <p>Mở ra để xem ngôi sao sáng nhất và các bé mèo dễ thương nha 🐾</p>
+      <p>Mở ra để xem ngôi sao sáng nhất, 12 khung ảnh kỷ niệm và chơi cùng hai bé mèo nha 🐾</p>
       <button id="openGiftBtn" class="open-gift-btn" type="button">
         Mở cây thông lấp lánh 🎄
       </button>
