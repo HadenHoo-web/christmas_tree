@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas ✨ Ngôi Sao Nhỏ &amp; Các Bé Mèo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background layers -->
+  <div class="sky-backdrop" aria-hidden="true"></div>
+  <div class="aurora aurora-1" aria-hidden="true"></div>
+  <div class="aurora aurora-2" aria-hidden="true"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating controls -->
+  <div class="controls" aria-label="Điều khiển hiệu ứng">
+    <button id="musicBtn" class="pill-btn" type="button" aria-pressed="false" title="Bật/tắt nhạc Noel">
+      <span class="pill-icon">🎵</span>
+      <span class="pill-label">Nhạc: Tắt</span>
+    </button>
+    <button id="burstBtn" class="pill-btn" type="button" title="Bắn pháo hoa lấp lánh">
+      <span class="pill-icon">✨</span>
+      <span class="pill-label">Lấp lánh</span>
+    </button>
+    <button id="replayBtn" class="pill-btn" type="button" title="Xem lại hiệu ứng dựng cây thông">
+      <span class="pill-icon">🔄</span>
+      <span class="pill-label">Xem lại</span>
+    </button>
+  </div>
+
+  <!-- Main scene -->
+  <main class="scene">
+    <header class="hero-header">
+      <p class="subtitle-badge">❄️ Mùa Giáng Sinh An Lành ❄️</p>
+      <h1 class="merry-title">Merry Christmas</h1>
+      <p class="hero-note">Chạm vào ngôi sao sáng nhất hoặc các bé mèo trên cây thông nhé ✨</p>
+    </header>
+
+    <section class="tree-stage" aria-label="Cây thông Noel lấp lánh">
+      <!-- Warm glow behind tree -->
+      <div class="tree-aura" aria-hidden="true"></div>
+
+      <!-- The Brightest Star (Girl's Photo) -->
+      <button
+        id="starTopper"
+        class="star-topper"
+        type="button"
+        data-modal-img="assets/star-girl.jpg"
+        data-modal-title="Ngôi Sao Sáng Nhất Đêm Noel ⭐"
+        data-modal-desc="Giữa bầu trời Giáng Sinh lấp lánh, bạn chính là ngôi sao rực rỡ và dễ thương nhất trên đỉnh cây thông này đó! Chúc bạn một mùa Noel thật ấm áp, vui vẻ và luôn tỏa sáng nhé 💖✨"
+        aria-label="Ngôi sao sáng nhất trên đỉnh cây thông"
+      >
+        <span class="star-rays" aria-hidden="true"></span>
+        <span class="star-halo" aria-hidden="true"></span>
+        <span class="star-shape" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="star-svg">
+            <defs>
+              <radialGradient id="starGrad" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#fffef0" />
+                <stop offset="45%" stop-color="#ffe066" />
+                <stop offset="100%" stop-color="#ffaa2b" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M60 4 L74 38 L111 40 L82 63 L92 99 L60 79 L28 99 L38 63 L9 40 L46 38 Z"
+              fill="url(#starGrad)"
+              stroke="#fff8cc"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="star-photo-ring">
+          <img src="assets/star-girl.jpg" alt="Ngôi sao sáng nhất" class="star-photo" />
+        </span>
+        <span class="star-sparkle s1" aria-hidden="true">✦</span>
+        <span class="star-sparkle s2" aria-hidden="true">✧</span>
+        <span class="star-sparkle s3" aria-hidden="true">✦</span>
+        <span class="star-sparkle s4" aria-hidden="true">✧</span>
+      </button>
+
+      <!-- Tree Body (SVG + Layered Ornaments) -->
+      <div class="tree-body">
+        <svg class="tree-svg" viewBox="0 0 420 520" role="img" aria-label="Cây thông Noel trang trí">
+          <defs>
+            <!-- Evergreen tier gradients -->
+            <linearGradient id="tierGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38b87c" />
+              <stop offset="55%" stop-color="#1d8556" />
+              <stop offset="100%" stop-color="#0f5738" />
+            </linearGradient>
+            <linearGradient id="tierGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#31a870" />
+              <stop offset="55%" stop-color="#18764b" />
+              <stop offset="100%" stop-color="#0c4c30" />
+            </linearGradient>
+            <linearGradient id="tierGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2a9965" />
+              <stop offset="55%" stop-color="#146741" />
+              <stop offset="100%" stop-color="#0a4128" />
+            </linearGradient>
+            <linearGradient id="tierGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#238a5a" />
+              <stop offset="60%" stop-color="#105938" />
+              <stop offset="100%" stop-color="#083621" />
+            </linearGradient>
+            <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5c3522" />
+              <stop offset="45%" stop-color="#8b5336" />
+              <stop offset="100%" stop-color="#4a2919" />
+            </linearGradient>
+            <linearGradient id="garlandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffe78a" />
+              <stop offset="50%" stop-color="#ff9ec4" />
+              <stop offset="100%" stop-color="#ffe78a" />
+            </linearGradient>
+            <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Tree trunk -->
+          <g class="tree-trunk">
+            <rect x="184" y="425" width="52" height="72" rx="10" fill="url(#trunkGrad)" />
+            <ellipse cx="210" cy="495" rx="95" ry="16" fill="rgba(255, 255, 255, 0.14)" />
+          </g>
+
+          <!-- Tier 4 (Bottom) -->
+          <g class="tree-tier tier-4">
+            <path
+              d="M210 250 C145 315, 76 378, 38 430 C95 452, 152 442, 210 452 C268 442, 325 452, 382 430 C344 378, 275 315, 210 250 Z"
+              fill="url(#tierGrad4)"
+            />
+            <path
+              d="M46 426 Q85 442 125 432 Q168 446 210 436 Q252 446 295 432 Q335 442 374 426"
+              fill="none"
+              stroke="rgba(235, 248, 255, 0.5)"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Tier 3 -->
+          <g class="tree-tier tier-3">
+            <path
+              d="M210 175 C154 232, 98 286, 66 334 C115 352, 162 344, 210 352 C258 344, 305 352, 354 334 C322 286, 266 232, 210 175 Z"
+              fill="url(#tierGrad3)"
+            />
+            <path
+              d="M74 330 Q110 344 146 335 Q180 347 210 338 Q242 347 274 335 Q310 344 346 330"
+              fill="none"
+              stroke="rgba(235, 248, 255, 0.55)"
+              stroke-width="5.5"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Tier 2 -->
+          <g class="tree-tier tier-2">
+            <path
+              d="M210 105 C166 154, 122 198, 96 240 C138 256, 174 248, 210 255 C246 248, 282 256, 324 240 C298 198, 254 154, 210 105 Z"
+              fill="url(#tierGrad2)"
+            />
+            <path
+              d="M104 236 Q135 248 166 240 Q190 250 210 243 Q232 250 256 240 Q286 248 316 236"
+              fill="none"
+              stroke="rgba(235, 248, 255, 0.6)"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Tier 1 (Top) -->
+          <g class="tree-tier tier-1">
+            <path
+              d="M210 38 C178 78, 148 118, 128 152 C158 165, 184 158, 210 164 C236 158, 262 165, 292 152 C272 118, 242 78, 210 38 Z"
+              fill="url(#tierGrad1)"
+            />
+            <path
+              d="M135 148 Q160 158 184 151 Q198 158 210 153 Q222 158 236 151 Q260 158 285 148"
+              fill="none"
+              stroke="rgba(235, 248, 255, 0.65)"
+              stroke-width="4.5"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Shimmering Garland Ribbons -->
+          <path
+            class="tree-garland g1"
+            d="M150 120 Q210 152 276 126"
+            fill="none"
+            stroke="url(#garlandGrad)"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-dasharray="1 10"
+            filter="url(#softGlow)"
+          />
+          <path
+            class="tree-garland g2"
+            d="M114 205 Q210 248 310 208"
+            fill="none"
+            stroke="url(#garlandGrad)"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-dasharray="1 11"
+            filter="url(#softGlow)"
+          />
+          <path
+            class="tree-garland g3"
+            d="M84 300 Q210 356 342 302"
+            fill="none"
+            stroke="url(#garlandGrad)"
+            stroke-width="5.5"
+            stroke-linecap="round"
+            stroke-dasharray="1 12"
+            filter="url(#softGlow)"
+          />
+          <path
+            class="tree-garland g4"
+            d="M54 398 Q210 460 368 396"
+            fill="none"
+            stroke="url(#garlandGrad)"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-dasharray="1 13"
+            filter="url(#softGlow)"
+          />
+
+          <!-- Cute Baubles & Candy Accents -->
+          <g class="tree-bauble b1"><circle cx="175" cy="112" r="7" fill="#ff7aa8" /><circle cx="173" cy="109" r="2.2" fill="#ffffff" opacity="0.8" /></g>
+          <g class="tree-bauble b2"><circle cx="246" cy="134" r="7.5" fill="#ffd166" /><circle cx="244" cy="131" r="2.2" fill="#ffffff" opacity="0.8" /></g>
+          <g class="tree-bauble b3"><circle cx="212" cy="192" r="8.5" fill="#ff5d73" /><circle cx="209" cy="189" r="2.5" fill="#ffffff" opacity="0.8" /></g>
+          <g class="tree-bauble b4"><circle cx="145" cy="285" r="8.5" fill="#ffd166" /><circle cx="142" cy="282" r="2.5" fill="#ffffff" opacity="0.8" /></g>
+          <g class="tree-bauble b5"><circle cx="272" cy="272" r="9" fill="#8be9fd" /><circle cx="269" cy="269" r="2.5" fill="#ffffff" opacity="0.8" /></g>
+          <g class="tree-bauble b6"><circle cx="210" cy="368" r="9.5" fill="#ff7aa8" /><circle cx="207" cy="365" r="2.8" fill="#ffffff" opacity="0.8" /></g>
+          <g class="tree-bauble b7"><circle cx="105" cy="395" r="8" fill="#ffd166" /><circle cx="102" cy="392" r="2.2" fill="#ffffff" opacity="0.8" /></g>
+          <g class="tree-bauble b8"><circle cx="318" cy="388" r="8.5" fill="#ff5d73" /><circle cx="315" cy="385" r="2.2" fill="#ffffff" opacity="0.8" /></g>
+
+          <!-- Twinkling Fairy Lights -->
+          <g id="fairyLights"></g>
+        </svg>
+
+        <!-- Cute Cat Photo Ornaments hung on the tree -->
+        <button
+          class="cat-ornament cat-left"
+          type="button"
+          data-modal-img="assets/cat-1.jpg"
+          data-modal-title="Bé Mèo Nằm Ngửa Đón Noel 🐾"
+          data-modal-desc="Meow~ Bé mèo nằm khoe bụng mềm xỉu này cũng chúc hai bạn một mùa Giáng Sinh thật ngọt ngào và nhiều cá ngon nha! 🐟🎄"
+          aria-label="Xem ảnh bé mèo 1 trên cây thông"
+        >
+          <span class="ornament-hook" aria-hidden="true"></span>
+          <span class="ornament-bow" aria-hidden="true">🎀</span>
+          <span class="ornament-frame">
+            <img src="assets/cat-1.jpg" alt="Bé mèo dễ thương 1" />
+          </span>
+        </button>
+
+        <button
+          class="cat-ornament cat-right"
+          type="button"
+          data-modal-img="assets/cat-2.jpg"
+          data-modal-title="Bé Mèo Áo Xanh Ngồi Ghế 🌸"
+          data-modal-desc="Lên đồ áo xanh ngồi đệm hoa sẵn sàng đi chơi Noel rồi nè! Cưng quá trời luôn á 🐱💙"
+          aria-label="Xem ảnh bé mèo 2 trên cây thông"
+        >
+          <span class="ornament-hook" aria-hidden="true"></span>
+          <span class="ornament-bow" aria-hidden="true">🎀</span>
+          <span class="ornament-frame">
+            <img src="assets/cat-2.jpg" alt="Bé mèo dễ thương 2" />
+          </span>
+        </button>
+
+        <!-- Cute Gift Boxes under the tree -->
+        <div class="gifts-row" aria-hidden="true">
+          <div class="gift gift-pink">
+            <span class="gift-lid"></span>
+            <span class="gift-ribbon-v"></span>
+            <span class="gift-bow">🎀</span>
+          </div>
+          <div class="gift gift-gold">
+            <span class="gift-lid"></span>
+            <span class="gift-ribbon-v"></span>
+            <span class="gift-bow">✨</span>
+          </div>
+          <div class="gift gift-mint">
+            <span class="gift-lid"></span>
+            <span class="gift-ribbon-v"></span>
+            <span class="gift-bow">🎀</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="wish-card">
+      <p class="wish-text">
+        Chúc bạn một mùa Giáng Sinh thật ấm áp, bình an và lúc nào cũng rạng rỡ như ngôi sao trên đỉnh cây thông nhé! 🎄💖🐾
+      </p>
+    </footer>
+  </main>
+
+  <!-- Photo Spotlight Modal -->
+  <div id="photoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Đóng">✕</button>
+      <div class="modal-photo-wrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <h2 id="modalTitle" class="modal-title"></h2>
+      <p id="modalDesc" class="modal-desc"></p>
+    </div>
+  </div>
+
+  <!-- Welcome Gift Overlay (unlocks gentle music box + sparkle burst) -->
+  <div id="welcomeOverlay" class="welcome-overlay">
+    <div class="welcome-card">
+      <div class="welcome-icon">🎁✨</div>
+      <h2>Có một cây thông Noel nhỏ dành cho bạn!</h2>
+      <p>Mở ra để xem ngôi sao sáng nhất và các bé mèo dễ thương nha 🐾</p>
+      <button id="openGiftBtn" class="open-gift-btn" type="button">
+        Mở cây thông lấp lánh 🎄
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
