@@ -368,7 +368,7 @@ body {
   z-index: 2;
 }
 
-.tree-canvas {
+.tree-svg {
   width: 100%;
   height: auto;
   display: block;
@@ -486,27 +486,16 @@ body {
 }
 
 .ornament-frame {
-  position: relative;
   width: 62px;
   height: 62px;
   border-radius: 50%;
   padding: 3px;
-  background: linear-gradient(145deg, #fff6c9, #e6a832, #ff8fb8);
+  background: linear-gradient(145deg, #fff6c9, #ffcf5c, #ff8fb8);
   box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.48),
-    0 0 18px rgba(255, 214, 120, 0.55),
-    inset 0 2px 4px rgba(255, 255, 255, 0.65);
+    0 8px 20px rgba(0, 0, 0, 0.4),
+    0 0 16px rgba(255, 214, 120, 0.55);
   overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.ornament-frame::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 35%, transparent 55%, rgba(0, 0, 0, 0.2) 100%);
-  pointer-events: none;
 }
 
 .frame-hero {
@@ -576,27 +565,17 @@ body {
 }
 
 .tabby-svg .leg-front {
-  transform-origin: 72px 56px;
-  animation: legRunFront 0.32s ease-in-out infinite alternate;
-}
-
-.tabby-svg .leg-front-far {
-  transform-origin: 74px 58px;
-  animation: legRunBack 0.32s ease-in-out infinite alternate;
+  transform-origin: 64px 55px;
+  animation: legRunFront 0.34s ease-in-out infinite alternate;
 }
 
 .tabby-svg .leg-back {
-  transform-origin: 38px 56px;
-  animation: legRunBack 0.32s ease-in-out infinite alternate;
-}
-
-.tabby-svg .leg-back-far {
-  transform-origin: 36px 58px;
-  animation: legRunFront 0.32s ease-in-out infinite alternate;
+  transform-origin: 32px 55px;
+  animation: legRunBack 0.34s ease-in-out infinite alternate;
 }
 
 .tabby-svg .cat-tail {
-  transform-origin: 26px 52px;
+  transform-origin: 22px 44px;
   animation: tailWag 0.55s ease-in-out infinite alternate;
 }
 
