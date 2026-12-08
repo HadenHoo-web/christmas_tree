@@ -87,171 +87,9 @@
         <span class="star-sparkle s4" aria-hidden="true">✧</span>
       </button>
 
-      <!-- Tree Body (SVG + Layered Ornaments) -->
+      <!-- Tree Body (High-DPI Realistic Canvas + Luxury Photo Ornaments) -->
       <div class="tree-body">
-        <svg class="tree-svg" viewBox="0 0 420 520" role="img" aria-label="Cây thông Noel trang trí">
-          <defs>
-            <!-- Evergreen tier gradients -->
-            <linearGradient id="tierGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#38b87c" />
-              <stop offset="55%" stop-color="#1d8556" />
-              <stop offset="100%" stop-color="#0f5738" />
-            </linearGradient>
-            <linearGradient id="tierGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#31a870" />
-              <stop offset="55%" stop-color="#18764b" />
-              <stop offset="100%" stop-color="#0c4c30" />
-            </linearGradient>
-            <linearGradient id="tierGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#2a9965" />
-              <stop offset="55%" stop-color="#146741" />
-              <stop offset="100%" stop-color="#0a4128" />
-            </linearGradient>
-            <linearGradient id="tierGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#238a5a" />
-              <stop offset="60%" stop-color="#105938" />
-              <stop offset="100%" stop-color="#083621" />
-            </linearGradient>
-            <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#5c3522" />
-              <stop offset="45%" stop-color="#8b5336" />
-              <stop offset="100%" stop-color="#4a2919" />
-            </linearGradient>
-            <linearGradient id="garlandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ffe78a" />
-              <stop offset="50%" stop-color="#ff9ec4" />
-              <stop offset="100%" stop-color="#ffe78a" />
-            </linearGradient>
-            <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="3.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          <!-- Tree trunk -->
-          <g class="tree-trunk">
-            <rect x="184" y="425" width="52" height="72" rx="10" fill="url(#trunkGrad)" />
-            <ellipse cx="210" cy="495" rx="95" ry="16" fill="rgba(255, 255, 255, 0.14)" />
-          </g>
-
-          <!-- Tier 4 (Bottom) -->
-          <g class="tree-tier tier-4">
-            <path
-              d="M210 250 C145 315, 76 378, 38 430 C95 452, 152 442, 210 452 C268 442, 325 452, 382 430 C344 378, 275 315, 210 250 Z"
-              fill="url(#tierGrad4)"
-            />
-            <path
-              d="M46 426 Q85 442 125 432 Q168 446 210 436 Q252 446 295 432 Q335 442 374 426"
-              fill="none"
-              stroke="rgba(235, 248, 255, 0.5)"
-              stroke-width="6"
-              stroke-linecap="round"
-            />
-          </g>
-
-          <!-- Tier 3 -->
-          <g class="tree-tier tier-3">
-            <path
-              d="M210 175 C154 232, 98 286, 66 334 C115 352, 162 344, 210 352 C258 344, 305 352, 354 334 C322 286, 266 232, 210 175 Z"
-              fill="url(#tierGrad3)"
-            />
-            <path
-              d="M74 330 Q110 344 146 335 Q180 347 210 338 Q242 347 274 335 Q310 344 346 330"
-              fill="none"
-              stroke="rgba(235, 248, 255, 0.55)"
-              stroke-width="5.5"
-              stroke-linecap="round"
-            />
-          </g>
-
-          <!-- Tier 2 -->
-          <g class="tree-tier tier-2">
-            <path
-              d="M210 105 C166 154, 122 198, 96 240 C138 256, 174 248, 210 255 C246 248, 282 256, 324 240 C298 198, 254 154, 210 105 Z"
-              fill="url(#tierGrad2)"
-            />
-            <path
-              d="M104 236 Q135 248 166 240 Q190 250 210 243 Q232 250 256 240 Q286 248 316 236"
-              fill="none"
-              stroke="rgba(235, 248, 255, 0.6)"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-          </g>
-
-          <!-- Tier 1 (Top) -->
-          <g class="tree-tier tier-1">
-            <path
-              d="M210 38 C178 78, 148 118, 128 152 C158 165, 184 158, 210 164 C236 158, 262 165, 292 152 C272 118, 242 78, 210 38 Z"
-              fill="url(#tierGrad1)"
-            />
-            <path
-              d="M135 148 Q160 158 184 151 Q198 158 210 153 Q222 158 236 151 Q260 158 285 148"
-              fill="none"
-              stroke="rgba(235, 248, 255, 0.65)"
-              stroke-width="4.5"
-              stroke-linecap="round"
-            />
-          </g>
-
-          <!-- Shimmering Garland Ribbons -->
-          <path
-            class="tree-garland g1"
-            d="M150 120 Q210 152 276 126"
-            fill="none"
-            stroke="url(#garlandGrad)"
-            stroke-width="4.5"
-            stroke-linecap="round"
-            stroke-dasharray="1 10"
-            filter="url(#softGlow)"
-          />
-          <path
-            class="tree-garland g2"
-            d="M114 205 Q210 248 310 208"
-            fill="none"
-            stroke="url(#garlandGrad)"
-            stroke-width="5"
-            stroke-linecap="round"
-            stroke-dasharray="1 11"
-            filter="url(#softGlow)"
-          />
-          <path
-            class="tree-garland g3"
-            d="M84 300 Q210 356 342 302"
-            fill="none"
-            stroke="url(#garlandGrad)"
-            stroke-width="5.5"
-            stroke-linecap="round"
-            stroke-dasharray="1 12"
-            filter="url(#softGlow)"
-          />
-          <path
-            class="tree-garland g4"
-            d="M54 398 Q210 460 368 396"
-            fill="none"
-            stroke="url(#garlandGrad)"
-            stroke-width="6"
-            stroke-linecap="round"
-            stroke-dasharray="1 13"
-            filter="url(#softGlow)"
-          />
-
-          <!-- Cute Baubles & Candy Accents -->
-          <g class="tree-bauble b1"><circle cx="175" cy="112" r="7" fill="#ff7aa8" /><circle cx="173" cy="109" r="2.2" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b2"><circle cx="246" cy="134" r="7.5" fill="#ffd166" /><circle cx="244" cy="131" r="2.2" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b3"><circle cx="212" cy="192" r="8.5" fill="#ff5d73" /><circle cx="209" cy="189" r="2.5" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b4"><circle cx="145" cy="285" r="8.5" fill="#ffd166" /><circle cx="142" cy="282" r="2.5" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b5"><circle cx="272" cy="272" r="9" fill="#8be9fd" /><circle cx="269" cy="269" r="2.5" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b6"><circle cx="210" cy="368" r="9.5" fill="#ff7aa8" /><circle cx="207" cy="365" r="2.8" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b7"><circle cx="105" cy="395" r="8" fill="#ffd166" /><circle cx="102" cy="392" r="2.2" fill="#ffffff" opacity="0.8" /></g>
-          <g class="tree-bauble b8"><circle cx="318" cy="388" r="8.5" fill="#ff5d73" /><circle cx="315" cy="385" r="2.2" fill="#ffffff" opacity="0.8" /></g>
-
-          <!-- Twinkling Fairy Lights -->
-          <g id="fairyLights"></g>
-        </svg>
+        <canvas id="treeCanvas" class="tree-canvas" width="840" height="1040" role="img" aria-label="Cây thông Noel trang trí"></canvas>
 
         <!-- Featured Girl + Cat Selfie Ornament (Upper Center) -->
         <button
@@ -360,116 +198,156 @@
           </span>
         </button>
 
-        <!-- Cute Gift Boxes under the tree -->
-        <div class="gifts-row" aria-hidden="true">
-          <div class="gift gift-pink">
-            <span class="gift-lid"></span>
-            <span class="gift-ribbon-v"></span>
-            <span class="gift-bow">🎀</span>
-          </div>
-          <div class="gift gift-gold">
-            <span class="gift-lid"></span>
-            <span class="gift-ribbon-v"></span>
-            <span class="gift-bow">✨</span>
-          </div>
-          <div class="gift gift-mint">
-            <span class="gift-lid"></span>
-            <span class="gift-ribbon-v"></span>
-            <span class="gift-bow">🎀</span>
-          </div>
-        </div>
       </div>
 
-      <!-- 2 Animated Striped Tabby Cats Running Around the Tree -->
+      <!-- 2 Animated Realistic Striped Tabby Cats Running Around the Tree -->
       <div id="runningCat1" class="running-cat" aria-hidden="true">
-        <svg viewBox="0 0 110 80" class="tabby-svg">
-          <!-- Striped wagging tail -->
+        <svg viewBox="0 0 130 92" class="tabby-svg">
+          <defs>
+            <linearGradient id="furBody1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6e5c4b" />
+              <stop offset="55%" stop-color="#9b8773" />
+              <stop offset="100%" stop-color="#c9b8a3" />
+            </linearGradient>
+            <radialGradient id="furHead1" cx="55%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#b4a08b" />
+              <stop offset="65%" stop-color="#877360" />
+              <stop offset="100%" stop-color="#5e4e3f" />
+            </radialGradient>
+            <radialGradient id="eyeGrad" cx="45%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#e9e288" />
+              <stop offset="70%" stop-color="#9bb058" />
+              <stop offset="100%" stop-color="#4e5d2a" />
+            </radialGradient>
+          </defs>
+          <!-- Ground shadow -->
+          <ellipse cx="64" cy="83" rx="34" ry="5" fill="rgba(0, 0, 0, 0.28)" />
+          <!-- Fluffy striped tail -->
           <g class="cat-tail">
-            <path d="M22 44 Q6 34 10 18 Q13 10 20 14" fill="none" stroke="#857360" stroke-width="8" stroke-linecap="round" />
-            <path d="M14 34 Q10 31 11 26 M11 22 Q14 16 18 16" fill="none" stroke="#3c3127" stroke-width="3" stroke-linecap="round" />
+            <path d="M26 52 Q8 42 11 22 Q14 12 23 16" fill="none" stroke="#85715e" stroke-width="9" stroke-linecap="round" />
+            <path d="M16 42 Q12 38 13 33 M12 28 Q14 22 18 20 M19 16 Q21 15 23 16" fill="none" stroke="#362b21" stroke-width="3.2" stroke-linecap="round" />
           </g>
-          <!-- Back legs -->
+          <!-- Far back leg -->
+          <g class="leg leg-back-far">
+            <path d="M36 58 Q30 70 34 79" fill="none" stroke="#5c4d3e" stroke-width="8.5" stroke-linecap="round" />
+            <ellipse cx="35" cy="80" rx="6" ry="3.5" fill="#e6dccf" />
+          </g>
+          <!-- Far front leg -->
+          <g class="leg leg-front-far">
+            <path d="M74 58 Q80 70 76 79" fill="none" stroke="#645445" stroke-width="7.5" stroke-linecap="round" />
+            <ellipse cx="77" cy="80" rx="5.5" ry="3.5" fill="#e6dccf" />
+          </g>
+          <!-- Plump tabby body & cream chest -->
+          <ellipse cx="56" cy="54" rx="29" ry="17" fill="url(#furBody1)" />
+          <ellipse cx="74" cy="54" rx="14" ry="12" fill="#ece2d4" />
+          <ellipse cx="54" cy="61" rx="20" ry="9" fill="#e5d9c9" />
+          <!-- Mackerel tabby stripes -->
+          <path d="M36 40 Q39 50 35 58 M45 38 Q48 49 44 58 M54 37 Q57 48 53 57 M63 39 Q65 48 62 55" fill="none" stroke="#352a20" stroke-width="3.4" stroke-linecap="round" />
+          <!-- Near back leg -->
           <g class="leg leg-back">
-            <ellipse cx="32" cy="64" rx="6" ry="10" fill="#776554" />
-            <ellipse cx="32" cy="72" rx="6" ry="3.5" fill="#ede4d8" />
+            <path d="M38 56 Q34 69 39 79" fill="none" stroke="#7c6957" stroke-width="9" stroke-linecap="round" />
+            <path d="M36 65 L40 66" stroke="#352a20" stroke-width="2.5" stroke-linecap="round" />
+            <ellipse cx="40" cy="80" rx="6.5" ry="3.8" fill="#f3ece2" />
           </g>
-          <!-- Body -->
-          <ellipse cx="48" cy="48" rx="26" ry="16" fill="#8b7966" />
-          <ellipse cx="48" cy="54" rx="18" ry="9" fill="#d9cbb8" />
-          <!-- Tabby body stripes -->
-          <path d="M34 35 Q36 45 33 52 M44 33 Q46 44 43 52 M54 34 Q56 44 53 51" fill="none" stroke="#3c3127" stroke-width="3.5" stroke-linecap="round" />
-          <!-- Front legs -->
+          <!-- Near front leg -->
           <g class="leg leg-front">
-            <ellipse cx="64" cy="64" rx="5.5" ry="10" fill="#8b7966" />
-            <ellipse cx="64" cy="72" rx="5.5" ry="3.5" fill="#ede4d8" />
+            <path d="M72 56 Q74 69 70 79" fill="none" stroke="#8a7663" stroke-width="8" stroke-linecap="round" />
+            <path d="M70 65 L75 66" stroke="#352a20" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="70" cy="80" rx="6" ry="3.6" fill="#f3ece2" />
           </g>
-          <!-- Red festive collar + bell -->
-          <path d="M63 39 Q71 48 64 55" fill="none" stroke="#ff4d6d" stroke-width="4.5" stroke-linecap="round" />
-          <circle cx="69" cy="53" r="3.5" fill="#ffd166" />
-          <!-- Folded-ear tabby head -->
+          <!-- Red festive collar + golden bell -->
+          <path d="M72 44 Q82 52 75 60" fill="none" stroke="#e63956" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="80" cy="57" r="3.8" fill="#ffd166" stroke="#b8861e" stroke-width="0.8" />
+          <!-- Folded-ear Scottish Fold head -->
           <g class="cat-head">
-            <ellipse cx="76" cy="34" rx="17" ry="15" fill="#94816d" />
+            <ellipse cx="89" cy="37" rx="19" ry="16.5" fill="url(#furHead1)" />
+            <!-- Fluffy cheek tufts -->
+            <path d="M70 39 Q67 44 73 46 M108 39 Q111 44 105 46" fill="none" stroke="#cbb9a4" stroke-width="3" stroke-linecap="round" />
             <!-- Folded ears -->
-            <path d="M61 27 Q58 17 69 21 Z" fill="#6f5e4d" />
-            <path d="M84 21 Q94 17 91 27 Z" fill="#6f5e4d" />
-            <!-- Tabby M & cheek stripes -->
-            <path d="M71 23 L74 27 L76 23 L78 27 L81 23" fill="none" stroke="#3c3127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M62 34 L67 35 M85 35 L90 34" fill="none" stroke="#3c3127" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Muzzle -->
-            <ellipse cx="77" cy="40" rx="8" ry="6" fill="#efe6da" />
-            <!-- Big golden-green eyes -->
-            <circle cx="70" cy="33" r="4" fill="#d9c66a" />
-            <circle cx="83" cy="33" r="4" fill="#d9c66a" />
-            <circle cx="70.5" cy="33" r="2.2" fill="#1d1a18" />
-            <circle cx="83.5" cy="33" r="2.2" fill="#1d1a18" />
-            <circle cx="69.3" cy="31.8" r="1" fill="#ffffff" />
-            <circle cx="82.3" cy="31.8" r="1" fill="#ffffff" />
-            <!-- Cute pink nose -->
-            <polygon points="75,38 79,38 77,40.5" fill="#ff8fa3" />
+            <path d="M72 28 Q67 16 80 21 Q76 26 72 28 Z" fill="#5e4e3f" />
+            <path d="M98 21 Q110 16 106 28 Q102 26 98 21 Z" fill="#5e4e3f" />
+            <!-- Tabby M forehead & cheek lines -->
+            <path d="M83 24 L86.5 29 L89 24 L91.5 29 L95 24" fill="none" stroke="#352a20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M73 36 L79 37.5 M100 37.5 L106 36" fill="none" stroke="#352a20" stroke-width="1.7" stroke-linecap="round" />
+            <!-- Soft cream muzzle -->
+            <ellipse cx="90" cy="43.5" rx="9" ry="6.5" fill="#f2eae0" />
+            <!-- Expressive glossy amber-green eyes -->
+            <circle cx="82.5" cy="36" r="4.6" fill="url(#eyeGrad)" />
+            <circle cx="96.5" cy="36" r="4.6" fill="url(#eyeGrad)" />
+            <ellipse cx="83" cy="36" rx="2.4" ry="2.8" fill="#181513" />
+            <ellipse cx="97" cy="36" rx="2.4" ry="2.8" fill="#181513" />
+            <circle cx="81.6" cy="34.4" r="1.3" fill="#ffffff" />
+            <circle cx="95.6" cy="34.4" r="1.3" fill="#ffffff" />
+            <!-- Pink nose & smile -->
+            <polygon points="88,41.5 92,41.5 90,44" fill="#ff8fa3" />
+            <path d="M86 45.5 Q88.5 47.5 90 44.5 Q91.5 47.5 94 45.5" fill="none" stroke="#6b5648" stroke-width="1.2" stroke-linecap="round" />
+            <!-- Whiskers -->
+            <path d="M79 43 L68 41 M79 45 L68 46 M101 43 L112 41 M101 45 L112 46" fill="none" stroke="rgba(255,250,245,0.65)" stroke-width="1" stroke-linecap="round" />
           </g>
         </svg>
       </div>
 
       <div id="runningCat2" class="running-cat" aria-hidden="true">
-        <svg viewBox="0 0 110 80" class="tabby-svg">
-          <!-- Striped wagging tail -->
+        <svg viewBox="0 0 130 92" class="tabby-svg">
+          <defs>
+            <linearGradient id="furBody2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#615346" />
+              <stop offset="55%" stop-color="#8d7d6c" />
+              <stop offset="100%" stop-color="#bfb09c" />
+            </linearGradient>
+            <radialGradient id="furHead2" cx="55%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#aa9784" />
+              <stop offset="65%" stop-color="#7c6b5a" />
+              <stop offset="100%" stop-color="#534538" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="64" cy="83" rx="34" ry="5" fill="rgba(0, 0, 0, 0.28)" />
           <g class="cat-tail">
-            <path d="M22 44 Q6 34 10 18 Q13 10 20 14" fill="none" stroke="#7c6d5c" stroke-width="8" stroke-linecap="round" />
-            <path d="M14 34 Q10 31 11 26 M11 22 Q14 16 18 16" fill="none" stroke="#352b22" stroke-width="3" stroke-linecap="round" />
+            <path d="M26 52 Q8 42 11 22 Q14 12 23 16" fill="none" stroke="#7a6a59" stroke-width="9" stroke-linecap="round" />
+            <path d="M16 42 Q12 38 13 33 M12 28 Q14 22 18 20 M19 16 Q21 15 23 16" fill="none" stroke="#2f251c" stroke-width="3.2" stroke-linecap="round" />
           </g>
-          <!-- Back legs -->
+          <g class="leg leg-back-far">
+            <path d="M36 58 Q30 70 34 79" fill="none" stroke="#534639" stroke-width="8.5" stroke-linecap="round" />
+            <ellipse cx="35" cy="80" rx="6" ry="3.5" fill="#e6dccf" />
+          </g>
+          <g class="leg leg-front-far">
+            <path d="M74 58 Q80 70 76 79" fill="none" stroke="#5c4d3e" stroke-width="7.5" stroke-linecap="round" />
+            <ellipse cx="77" cy="80" rx="5.5" ry="3.5" fill="#e6dccf" />
+          </g>
+          <ellipse cx="56" cy="54" rx="29" ry="17" fill="url(#furBody2)" />
+          <ellipse cx="74" cy="54" rx="14" ry="12" fill="#ebe1d3" />
+          <ellipse cx="54" cy="61" rx="20" ry="9" fill="#e0d4c3" />
+          <path d="M36 40 Q39 50 35 58 M45 38 Q48 49 44 58 M54 37 Q57 48 53 57 M63 39 Q65 48 62 55" fill="none" stroke="#2f251c" stroke-width="3.4" stroke-linecap="round" />
           <g class="leg leg-back">
-            <ellipse cx="32" cy="64" rx="6" ry="10" fill="#6f6050" />
-            <ellipse cx="32" cy="72" rx="6" ry="3.5" fill="#ede4d8" />
+            <path d="M38 56 Q34 69 39 79" fill="none" stroke="#716150" stroke-width="9" stroke-linecap="round" />
+            <path d="M36 65 L40 66" stroke="#2f251c" stroke-width="2.5" stroke-linecap="round" />
+            <ellipse cx="40" cy="80" rx="6.5" ry="3.8" fill="#f3ece2" />
           </g>
-          <!-- Body -->
-          <ellipse cx="48" cy="48" rx="26" ry="16" fill="#827261" />
-          <ellipse cx="48" cy="54" rx="18" ry="9" fill="#d5c6b3" />
-          <!-- Tabby body stripes -->
-          <path d="M34 35 Q36 45 33 52 M44 33 Q46 44 43 52 M54 34 Q56 44 53 51" fill="none" stroke="#352b22" stroke-width="3.5" stroke-linecap="round" />
-          <!-- Front legs -->
           <g class="leg leg-front">
-            <ellipse cx="64" cy="64" rx="5.5" ry="10" fill="#827261" />
-            <ellipse cx="64" cy="72" rx="5.5" ry="3.5" fill="#ede4d8" />
+            <path d="M72 56 Q74 69 70 79" fill="none" stroke="#7f6d5b" stroke-width="8" stroke-linecap="round" />
+            <path d="M70 65 L75 66" stroke="#2f251c" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="70" cy="80" rx="6" ry="3.6" fill="#f3ece2" />
           </g>
           <!-- Blue collar + bell (like cat-2.jpg!) -->
-          <path d="M63 39 Q71 48 64 55" fill="none" stroke="#3b9eff" stroke-width="4.5" stroke-linecap="round" />
-          <circle cx="69" cy="53" r="3.5" fill="#ffd166" />
-          <!-- Folded-ear tabby head -->
+          <path d="M72 44 Q82 52 75 60" fill="none" stroke="#2f89fc" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="80" cy="57" r="3.8" fill="#ffd166" stroke="#b8861e" stroke-width="0.8" />
           <g class="cat-head">
-            <ellipse cx="76" cy="34" rx="17" ry="15" fill="#8b7a68" />
-            <path d="M61 27 Q58 17 69 21 Z" fill="#655647" />
-            <path d="M84 21 Q94 17 91 27 Z" fill="#655647" />
-            <path d="M71 23 L74 27 L76 23 L78 27 L81 23" fill="none" stroke="#352b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M62 34 L67 35 M85 35 L90 34" fill="none" stroke="#352b22" stroke-width="1.8" stroke-linecap="round" />
-            <ellipse cx="77" cy="40" rx="8" ry="6" fill="#efe6da" />
-            <circle cx="70" cy="33" r="4" fill="#d9c66a" />
-            <circle cx="83" cy="33" r="4" fill="#d9c66a" />
-            <circle cx="70.5" cy="33" r="2.2" fill="#1d1a18" />
-            <circle cx="83.5" cy="33" r="2.2" fill="#1d1a18" />
-            <circle cx="69.3" cy="31.8" r="1" fill="#ffffff" />
-            <circle cx="82.3" cy="31.8" r="1" fill="#ffffff" />
-            <polygon points="75,38 79,38 77,40.5" fill="#ff8fa3" />
+            <ellipse cx="89" cy="37" rx="19" ry="16.5" fill="url(#furHead2)" />
+            <path d="M70 39 Q67 44 73 46 M108 39 Q111 44 105 46" fill="none" stroke="#c3b19c" stroke-width="3" stroke-linecap="round" />
+            <path d="M72 28 Q67 16 80 21 Q76 26 72 28 Z" fill="#534538" />
+            <path d="M98 21 Q110 16 106 28 Q102 26 98 21 Z" fill="#534538" />
+            <path d="M83 24 L86.5 29 L89 24 L91.5 29 L95 24" fill="none" stroke="#2f251c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M73 36 L79 37.5 M100 37.5 L106 36" fill="none" stroke="#2f251c" stroke-width="1.7" stroke-linecap="round" />
+            <ellipse cx="90" cy="43.5" rx="9" ry="6.5" fill="#f2eae0" />
+            <circle cx="82.5" cy="36" r="4.6" fill="url(#eyeGrad)" />
+            <circle cx="96.5" cy="36" r="4.6" fill="url(#eyeGrad)" />
+            <ellipse cx="83" cy="36" rx="2.4" ry="2.8" fill="#181513" />
+            <ellipse cx="97" cy="36" rx="2.4" ry="2.8" fill="#181513" />
+            <circle cx="81.6" cy="34.4" r="1.3" fill="#ffffff" />
+            <circle cx="95.6" cy="34.4" r="1.3" fill="#ffffff" />
+            <polygon points="88,41.5 92,41.5 90,44" fill="#ff8fa3" />
+            <path d="M86 45.5 Q88.5 47.5 90 44.5 Q91.5 47.5 94 45.5" fill="none" stroke="#6b5648" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M79 43 L68 41 M79 45 L68 46 M101 43 L112 41 M101 45 L112 46" fill="none" stroke="rgba(255,250,245,0.65)" stroke-width="1" stroke-linecap="round" />
           </g>
         </svg>
       </div>

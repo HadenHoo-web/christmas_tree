@@ -36,53 +36,387 @@
   resizeCanvases();
   window.addEventListener("resize", resizeCanvases);
 
-  // ---------------- Fairy Lights on SVG Tree ----------------
-  function populateFairyLights() {
-    const group = document.getElementById("fairyLights");
-    if (!group) return;
+  // ---------------- Realistic High-DPI Procedural Tree Canvas ----------------
+  const treeCanvas = document.getElementById("treeCanvas");
+  const treeCtx = treeCanvas ? treeCanvas.getContext("2d") : null;
+  const TREE_W = 840;
+  const TREE_H = 1040;
 
-    const palette = ["#ffe074", "#ff8fb8", "#7ef9d7", "#ffd166", "#ff6b8b", "#a0e7ff"];
-    const points = [
-      [188, 92], [232, 95], [160, 134], [210, 126], [260, 138],
-      [138, 178], [186, 172], [238, 176], [282, 188],
-      [115, 224], [165, 228], [214, 218], [264, 226], [306, 232],
-      [96, 276], [148, 266], [198, 280], [250, 268], [298, 282], [332, 294],
-      [80, 326], [130, 336], [184, 324], [238, 334], [292, 324], [340, 332],
-      [64, 382], [116, 376], [168, 392], [224, 382], [278, 394], [334, 378], [362, 404],
-      [88, 422], [150, 426], [210, 420], [270, 428], [332, 420],
+  // Deterministic PRNG so pine needles & decorations stay rock-solid
+  function makeRng(seed = 2026) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  // Pre-render lush pine boughs, thousands of needles, snow dusting & bark trunk
+  const foliageCanvas = document.createElement("canvas");
+  foliageCanvas.width = TREE_W;
+  foliageCanvas.height = TREE_H;
+  const foliageCtx = foliageCanvas.getContext("2d");
+
+  function bakeRealisticTreeFoliage() {
+    const ctx = foliageCtx;
+    const rand = makeRng(1225);
+    const cx = TREE_W / 2;
+
+    // Soft snowy ground mound & shadow
+    const groundGrad = ctx.createRadialGradient(cx, 965, 20, cx, 965, 250);
+    groundGrad.addColorStop(0, "rgba(232, 244, 255, 0.38)");
+    groundGrad.addColorStop(0.65, "rgba(190, 215, 245, 0.16)");
+    groundGrad.addColorStop(1, "rgba(190, 215, 245, 0)");
+    ctx.fillStyle = groundGrad;
+    ctx.beginPath();
+    ctx.ellipse(cx, 965, 250, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Realistic bark trunk
+    const trunkGrad = ctx.createLinearGradient(cx - 46, 820, cx + 46, 820);
+    trunkGrad.addColorStop(0, "#3b2114");
+    trunkGrad.addColorStop(0.35, "#6b3e26");
+    trunkGrad.addColorStop(0.65, "#54301d");
+    trunkGrad.addColorStop(1, "#2a160c");
+    ctx.fillStyle = trunkGrad;
+    ctx.beginPath();
+    ctx.moveTo(cx - 34, 810);
+    ctx.lineTo(cx + 34, 810);
+    ctx.quadraticCurveTo(cx + 42, 930, cx + 52, 956);
+    ctx.quadraticCurveTo(cx, 968, cx - 52, 956);
+    ctx.quadraticCurveTo(cx - 42, 930, cx - 34, 810);
+    ctx.closePath();
+    ctx.fill();
+
+    // Subtle bark ridges
+    ctx.strokeStyle = "rgba(25, 12, 6, 0.45)";
+    ctx.lineWidth = 2.5;
+    for (let i = -24; i <= 24; i += 9) {
+      ctx.beginPath();
+      ctx.moveTo(cx + i, 830);
+      ctx.quadraticCurveTo(cx + i * 1.15, 895, cx + i * 1.35, 950);
+      ctx.stroke();
+    }
+
+    // Pine foliage cone: dense overlapping boughs from top (y=90) to bottom (y=875)
+    const layers = 26;
+    for (let layer = 0; layer < layers; layer++) {
+      const t = layer / (layers - 1); // 0 = top, 1 = bottom
+      const y = 96 + t * 775;
+      const halfSpan = 26 + Math.pow(t, 0.92) * 335;
+      const branchCount = Math.floor(5 + t * 14);
+
+      for (let b = 0; b < branchCount; b++) {
+        const u = branchCount === 1 ? 0.5 : b / (branchCount - 1); // 0..1 left to right
+        const bx = cx + (u - 0.5) * 2 * halfSpan + (rand() - 0.5) * 18;
+        const distFromCenter = Math.abs(u - 0.5) * 2;
+        const by = y + distFromCenter * distFromCenter * 34 + (rand() - 0.5) * 14;
+        const boughLen = 28 + t * 38 + (1 - distFromCenter) * 16;
+        const baseAngle = Math.PI * 0.5 + (u - 0.5) * 1.45;
+
+        // Draw pine needles fanning along this bough
+        const needleCount = Math.floor(24 + t * 24);
+        for (let n = 0; n < needleCount; n++) {
+          const nt = n / needleCount;
+          const originX = bx + Math.cos(baseAngle) * boughLen * 0.42 * nt;
+          const originY = by + Math.sin(baseAngle) * boughLen * 0.35 * nt;
+          const spread = (rand() - 0.5) * 1.55;
+          const angle = baseAngle + spread;
+          const len = (14 + rand() * 18) * (0.65 + 0.45 * t);
+
+          const tipX = originX + Math.cos(angle) * len;
+          const tipY = originY + Math.sin(angle) * len;
+
+          // Lighting: inner/bottom needles darker, outer/upper needles brighter emerald
+          const lightMix = (1 - nt * 0.35) * (0.45 + 0.55 * rand()) * (0.65 + 0.35 * (1 - t * 0.3));
+          const r = Math.round(7 + lightMix * 24);
+          const g = Math.round(38 + lightMix * 96);
+          const bl = Math.round(22 + lightMix * 46);
+
+          ctx.strokeStyle = `rgb(${r}, ${g}, ${bl})`;
+          ctx.lineWidth = 2.4 + rand() * 1.6;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(originX, originY);
+          ctx.lineTo(tipX, tipY);
+          ctx.stroke();
+
+          // Soft snow dusting on upper/outer needle tips
+          if (rand() < 0.22 && (spread < 0.2 || distFromCenter > 0.55)) {
+            ctx.strokeStyle = `rgba(232, 245, 255, ${0.35 + rand() * 0.42})`;
+            ctx.lineWidth = 2.0 + rand() * 1.4;
+            ctx.beginPath();
+            ctx.moveTo(originX + (tipX - originX) * 0.55, originY + (tipY - originY) * 0.55);
+            ctx.lineTo(tipX, tipY);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+  }
+  bakeRealisticTreeFoliage();
+
+  // Precomputed garlands, 3D metallic baubles, glowing fairy lights & 3D gifts
+  const GARLAND_CURVES = [
+    { x1: 295, y1: 255, cx: 420, cy: 335, x2: 550, y2: 265 },
+    { x1: 215, y1: 425, cx: 420, cy: 525, x2: 630, y2: 430 },
+    { x1: 155, y1: 615, cx: 420, cy: 730, x2: 690, y2: 620 },
+    { x1: 100, y1: 805, cx: 420, cy: 925, x2: 744, y2: 802 },
+  ];
+
+  const BAUBLES = [
+    { x: 356, y: 222, r: 15, c1: "#fff2f6", c2: "#e63956", c3: "#7a1026" },
+    { x: 486, y: 242, r: 16, c1: "#fffbe0", c2: "#f5b82e", c3: "#8a5c08" },
+    { x: 418, y: 368, r: 18, c1: "#fff0f5", c2: "#ff6b9d", c3: "#8f1d47" },
+    { x: 308, y: 405, r: 16, c1: "#eefcff", c2: "#56cfe1", c3: "#165b6e" },
+    { x: 540, y: 402, r: 17, c1: "#fffbe0", c2: "#f5b82e", c3: "#8a5c08" },
+    { x: 355, y: 530, r: 18, c1: "#fff2f6", c2: "#e63956", c3: "#7a1026" },
+    { x: 482, y: 525, r: 18, c1: "#f5f7ff", c2: "#c8d6e5", c3: "#576574" },
+    { x: 255, y: 580, r: 17, c1: "#fffbe0", c2: "#f5b82e", c3: "#8a5c08" },
+    { x: 585, y: 575, r: 17, c1: "#fff0f5", c2: "#ff6b9d", c3: "#8f1d47" },
+    { x: 420, y: 695, r: 20, c1: "#fff2f6", c2: "#e63956", c3: "#7a1026" },
+    { x: 310, y: 745, r: 18, c1: "#eefcff", c2: "#56cfe1", c3: "#165b6e" },
+    { x: 535, y: 742, r: 19, c1: "#fffbe0", c2: "#f5b82e", c3: "#8a5c08" },
+    { x: 182, y: 808, r: 18, c1: "#fff0f5", c2: "#ff6b9d", c3: "#8f1d47" },
+    { x: 660, y: 805, r: 18, c1: "#fff2f6", c2: "#e63956", c3: "#7a1026" },
+    { x: 416, y: 850, r: 19, c1: "#fffbe0", c2: "#f5b82e", c3: "#8a5c08" },
+  ];
+
+  const FAIRY_LIGHTS = (() => {
+    const colors = [
+      [255, 224, 120],
+      [255, 168, 200],
+      [255, 240, 195],
+      [145, 238, 255],
+      [255, 205, 95],
     ];
+    const pts = [
+      [388, 175], [452, 182], [350, 240], [420, 232], [492, 248],
+      [310, 315], [385, 305], [455, 310], [532, 322],
+      [268, 385], [348, 396], [422, 384], [496, 395], [575, 405],
+      [226, 468], [312, 462], [392, 482], [468, 470], [548, 482], [618, 492],
+      [196, 560], [282, 570], [368, 558], [452, 572], [538, 558], [625, 570],
+      [166, 650], [250, 646], [338, 665], [420, 652], [505, 668], [595, 650], [674, 674],
+      [135, 742], [220, 755], [308, 742], [395, 762], [485, 750], [575, 764], [662, 748], [718, 782],
+      [165, 838], [268, 845], [368, 836], [472, 848], [578, 838], [678, 844],
+    ];
+    return pts.map(([x, y], idx) => ({
+      x,
+      y,
+      rgb: colors[idx % colors.length],
+      phase: idx * 0.65,
+    }));
+  })();
 
-    const svgNS = "http://www.w3.org/2000/svg";
-    points.forEach(([cx, cy], idx) => {
-      const color = palette[idx % palette.length];
-      const wrap = document.createElementNS(svgNS, "g");
-      wrap.classList.add("fairy-light-wrap");
+  const GIFT_BOXES = [
+    { x: 300, y: 892, w: 72, h: 58, body: "#e64980", side: "#a61e4d", top: "#ff7aa8", ribbon: "#fff3cc" },
+    { x: 382, y: 878, w: 84, h: 72, body: "#f5b82e", side: "#b87a08", top: "#ffe074", ribbon: "#e63956" },
+    { x: 478, y: 898, w: 66, h: 52, body: "#2ec4b6", side: "#168077", top: "#72efdd", ribbon: "#fff3cc" },
+  ];
 
-      const glow = document.createElementNS(svgNS, "circle");
-      glow.setAttribute("cx", cx);
-      glow.setAttribute("cy", cy);
-      glow.setAttribute("r", "7");
-      glow.setAttribute("fill", color);
-      glow.setAttribute("opacity", "0.28");
-      glow.classList.add("fairy-light");
-      glow.style.animationDelay = `${(idx * 0.17) % 2.4}s`;
-      glow.style.transformOrigin = `${cx}px ${cy}px`;
+  function drawRealisticBauble(ctx, b, scale) {
+    if (scale <= 0.01) return;
+    const r = b.r * scale;
+    ctx.save();
 
-      const core = document.createElementNS(svgNS, "circle");
-      core.setAttribute("cx", cx);
-      core.setAttribute("cy", cy);
-      core.setAttribute("r", "3.2");
-      core.setAttribute("fill", "#fffef5");
-      core.classList.add("fairy-light");
-      core.style.animationDelay = `${(idx * 0.17) % 2.4}s`;
-      core.style.transformOrigin = `${cx}px ${cy}px`;
+    // Soft cast shadow on pine needles
+    ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+    ctx.beginPath();
+    ctx.arc(b.x + 3 * scale, b.y + 5 * scale, r, 0, Math.PI * 2);
+    ctx.fill();
 
-      wrap.appendChild(glow);
-      wrap.appendChild(core);
-      group.appendChild(wrap);
+    // Gold ornament cap & ring
+    ctx.strokeStyle = "#ffe07a";
+    ctx.lineWidth = 2 * scale;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y - r - 4 * scale, 3.5 * scale, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = "#e0a82e";
+    ctx.fillRect(b.x - 4.5 * scale, b.y - r - 3 * scale, 9 * scale, 5 * scale);
+
+    // 3D metallic sphere gradient
+    const grad = ctx.createRadialGradient(
+      b.x - r * 0.35,
+      b.y - r * 0.35,
+      r * 0.08,
+      b.x,
+      b.y,
+      r
+    );
+    grad.addColorStop(0, b.c1);
+    grad.addColorStop(0.32, b.c2);
+    grad.addColorStop(1, b.c3);
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crisp glossy highlight
+    ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+    ctx.beginPath();
+    ctx.ellipse(b.x - r * 0.34, b.y - r * 0.34, r * 0.22, r * 0.13, -0.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawGiftBox(ctx, g, scale) {
+    if (scale <= 0.01) return;
+    const cx = g.x + g.w / 2;
+    const cy = g.y + g.h;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.translate(-cx, -cy);
+
+    // Ground shadow
+    ctx.fillStyle = "rgba(0, 0, 0, 0.32)";
+    ctx.beginPath();
+    ctx.ellipse(cx + 6, cy + 4, g.w * 0.56, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Front face
+    ctx.fillStyle = g.body;
+    ctx.fillRect(g.x, g.y, g.w, g.h);
+
+    // 3D right side face
+    const skew = 14;
+    ctx.fillStyle = g.side;
+    ctx.beginPath();
+    ctx.moveTo(g.x + g.w, g.y);
+    ctx.lineTo(g.x + g.w + skew, g.y - 10);
+    ctx.lineTo(g.x + g.w + skew, g.y + g.h - 10);
+    ctx.lineTo(g.x + g.w, g.y + g.h);
+    ctx.closePath();
+    ctx.fill();
+
+    // 3D top lid
+    ctx.fillStyle = g.top;
+    ctx.beginPath();
+    ctx.moveTo(g.x - 3, g.y);
+    ctx.lineTo(g.x + skew - 3, g.y - 10);
+    ctx.lineTo(g.x + g.w + skew + 3, g.y - 10);
+    ctx.lineTo(g.x + g.w + 3, g.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Satin ribbon front & top
+    ctx.fillStyle = g.ribbon;
+    ctx.fillRect(cx - 6, g.y, 12, g.h);
+    ctx.beginPath();
+    ctx.moveTo(cx - 6, g.y);
+    ctx.lineTo(cx + skew - 6, g.y - 10);
+    ctx.lineTo(cx + skew + 6, g.y - 10);
+    ctx.lineTo(cx + 6, g.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ribbon bow on top
+    ctx.strokeStyle = g.ribbon;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(cx - 2, g.y - 12, 10, 5, -0.35, 0, Math.PI * 2);
+    ctx.ellipse(cx + 12, g.y - 12, 10, 5, 0.35, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  let buildStartTime = null;
+  let buildComplete = false;
+
+  function renderTreeCanvas(nowMs) {
+    if (!treeCtx) return;
+    treeCtx.clearRect(0, 0, TREE_W, TREE_H);
+
+    // Elapsed seconds since "Mở cây thông lấp lánh" / "Xem lại"
+    const elapsed = buildStartTime === null ? 0 : (nowMs - buildStartTime) / 1000;
+    if (buildStartTime === null) return;
+
+    // 1. Progressive bottom-to-top foliage & trunk growth (0.1s -> 2.3s)
+    const growU = Math.min(1, Math.max(0, (elapsed - 0.1) / 2.2));
+    if (growU > 0) {
+      const revealTop = TREE_H - growU * (TREE_H - 60);
+      treeCtx.save();
+      treeCtx.beginPath();
+      treeCtx.rect(0, revealTop, TREE_W, TREE_H - revealTop);
+      treeCtx.clip();
+      treeCtx.drawImage(foliageCanvas, 0, 0);
+      treeCtx.restore();
+
+      // Glowing golden sweep line while growing
+      if (growU < 1) {
+        const sweepGrad = treeCtx.createLinearGradient(0, revealTop - 16, 0, revealTop + 16);
+        sweepGrad.addColorStop(0, "rgba(255, 224, 120, 0)");
+        sweepGrad.addColorStop(0.5, "rgba(255, 232, 150, 0.65)");
+        sweepGrad.addColorStop(1, "rgba(255, 224, 120, 0)");
+        treeCtx.fillStyle = sweepGrad;
+        treeCtx.fillRect(80, revealTop - 16, TREE_W - 160, 32);
+      }
+    }
+
+    // 2. Shimmering Tinsel Garlands (2.2s -> 3.2s)
+    GARLAND_CURVES.forEach((g, idx) => {
+      const gu = Math.min(1, Math.max(0, (elapsed - (2.2 + idx * 0.22)) / 0.55));
+      if (gu <= 0) return;
+
+      const beads = 28;
+      const maxBead = Math.floor(beads * gu);
+      for (let i = 0; i <= maxBead; i++) {
+        const t = i / beads;
+        const x = (1 - t) * (1 - t) * g.x1 + 2 * (1 - t) * t * g.cx + t * t * g.x2;
+        const y = (1 - t) * (1 - t) * g.y1 + 2 * (1 - t) * t * g.cy + t * t * g.y2;
+        const shimmer = 0.55 + 0.45 * Math.sin(nowMs * 0.004 + i * 0.7 + idx);
+        treeCtx.fillStyle = i % 2 === 0
+          ? `rgba(255, 226, 125, ${0.75 * shimmer + 0.2})`
+          : `rgba(255, 182, 212, ${0.75 * shimmer + 0.2})`;
+        treeCtx.beginPath();
+        treeCtx.arc(x, y, i % 3 === 0 ? 4.4 : 3.2, 0, Math.PI * 2);
+        treeCtx.fill();
+      }
+    });
+
+    // 3. Realistic 3D Metallic Baubles (3.1s -> 4.1s)
+    BAUBLES.forEach((b, idx) => {
+      const bu = Math.min(1, Math.max(0, (elapsed - (3.1 + idx * 0.065)) / 0.35));
+      if (bu <= 0) return;
+      // Gentle overshoot pop
+      const s = bu < 0.7 ? (bu / 0.7) * 1.15 : 1.15 - ((bu - 0.7) / 0.3) * 0.15;
+      drawRealisticBauble(treeCtx, b, s);
+    });
+
+    // 4. Realistic Additive-Bloom Fairy Lights (3.8s -> 5.0s)
+    treeCtx.save();
+    treeCtx.globalCompositeOperation = "lighter";
+    FAIRY_LIGHTS.forEach((l, idx) => {
+      const lu = Math.min(1, Math.max(0, (elapsed - (3.8 + idx * 0.025)) / 0.3));
+      if (lu <= 0) return;
+
+      const pulse = 0.62 + 0.38 * Math.sin(nowMs * 0.0032 + l.phase);
+      const alpha = lu * pulse;
+      const [r, g, b] = l.rgb;
+
+      const halo = treeCtx.createRadialGradient(l.x, l.y, 1, l.x, l.y, 26 * pulse);
+      halo.addColorStop(0, `rgba(255, 252, 235, ${0.95 * alpha})`);
+      halo.addColorStop(0.25, `rgba(${r}, ${g}, ${b}, ${0.65 * alpha})`);
+      halo.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+      treeCtx.fillStyle = halo;
+      treeCtx.beginPath();
+      treeCtx.arc(l.x, l.y, 26 * pulse, 0, Math.PI * 2);
+      treeCtx.fill();
+    });
+    treeCtx.restore();
+
+    // 5. Realistic 3D Wrapped Gift Boxes (5.9s -> 6.5s)
+    GIFT_BOXES.forEach((g, idx) => {
+      const gu = Math.min(1, Math.max(0, (elapsed - (5.9 + idx * 0.16)) / 0.4));
+      if (gu <= 0) return;
+      const s = gu < 0.75 ? (gu / 0.75) * 1.1 : 1.1 - ((gu - 0.75) / 0.25) * 0.1;
+      drawGiftBox(treeCtx, g, s);
     });
   }
-  populateFairyLights();
 
   // ---------------- Snowfall Particle System ----------------
   const snowflakes = Array.from({ length: 85 }, () => createSnowflake(true));
@@ -200,6 +534,9 @@
       }
       sparkleCtx.restore();
     }
+
+    // Realistic Procedural Tree Canvas
+    renderTreeCanvas(performance.now());
 
     // 2 Striped Tabby Cats orbiting around the tree
     const runningCats = [
@@ -391,32 +728,16 @@
 
   function playTreeBuildSequence() {
     clearBuildTimers();
+    buildStartTime = performance.now();
 
-    const trunk = document.querySelector(".tree-trunk");
-    const tiers = [
-      document.querySelector(".tree-tier.tier-4"),
-      document.querySelector(".tree-tier.tier-3"),
-      document.querySelector(".tree-tier.tier-2"),
-      document.querySelector(".tree-tier.tier-1"),
-    ];
-    const garlands = Array.from(document.querySelectorAll(".tree-garland"));
-    const baubles = Array.from(document.querySelectorAll(".tree-bauble"));
-    const lights = Array.from(document.querySelectorAll(".fairy-light-wrap"));
     const cats = Array.from(document.querySelectorAll(".cat-ornament"));
     const runningCats = Array.from(document.querySelectorAll(".running-cat"));
-    const gifts = Array.from(document.querySelectorAll(".gifts-row .gift"));
     const star = document.getElementById("starTopper");
     const wish = document.querySelector(".wish-card");
 
     const allAnimated = [
-      trunk,
-      ...tiers,
-      ...garlands,
-      ...baubles,
-      ...lights,
       ...cats,
       ...runningCats,
-      ...gifts,
       star,
       wish,
     ].filter(Boolean);
@@ -426,46 +747,7 @@
     // Force reflow so replaying restarts CSS transitions cleanly
     void document.body.offsetHeight;
 
-    // 1. Trunk & Tiers grow from bottom to top (0.15s -> 2.15s)
-    scheduleBuild(150, () => {
-      if (trunk) {
-        trunk.classList.add("is-visible");
-        burstOnElement(trunk, 14);
-      }
-    });
-
-    tiers.forEach((tier, i) => {
-      scheduleBuild(450 + i * 480, () => {
-        if (!tier) return;
-        tier.classList.add("is-visible");
-        burstOnElement(tier, 20);
-      });
-    });
-
-    // 2. Garlands sweep in (2.3s -> 3.1s)
-    garlands.forEach((garland, i) => {
-      scheduleBuild(2350 + i * 220, () => {
-        garland.classList.add("is-visible");
-        burstOnElement(garland, 14);
-      });
-    });
-
-    // 3. Baubles pop in (3.2s -> 4.0s)
-    baubles.forEach((bauble, i) => {
-      scheduleBuild(3200 + i * 100, () => {
-        bauble.classList.add("is-visible");
-        burstOnElement(bauble, 8);
-      });
-    });
-
-    // 4. Fairy lights twinkle on sequentially (3.9s -> 5.0s)
-    lights.forEach((light, i) => {
-      scheduleBuild(3900 + i * 32, () => {
-        light.classList.add("is-visible");
-      });
-    });
-
-    // 5. Cute Cat Ornaments hang & swing in (4.8s -> 6.0s)
+    // Cute Cat & Girl+Cat Ornaments hang & swing in (4.8s -> 6.0s)
     cats.forEach((cat, i) => {
       scheduleBuild(4800 + i * 190, () => {
         cat.classList.add("is-visible");
@@ -473,15 +755,7 @@
       });
     });
 
-    // 6. Gift boxes bounce in under the tree (6.0s -> 6.4s)
-    gifts.forEach((gift, i) => {
-      scheduleBuild(6000 + i * 160, () => {
-        gift.classList.add("is-visible");
-        burstOnElement(gift, 12);
-      });
-    });
-
-    // 7. Brightest Star (Girl's Photo) bursts at the crown (6.6s)
+    // Brightest Star (Girl's Photo) bursts at the crown (6.6s)
     scheduleBuild(6600, () => {
       if (star) {
         star.classList.add("is-visible");
@@ -489,7 +763,7 @@
       }
     });
 
-    // 8. 2 Striped Tabby Cats start running around the tree & wish card reveals (7.0s)
+    // 2 Striped Tabby Cats start running around the tree & wish card reveals (7.0s)
     scheduleBuild(7000, () => {
       runningCats.forEach((rc) => rc.classList.add("is-visible"));
       if (wish) wish.classList.add("is-visible");
