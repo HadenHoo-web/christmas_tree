@@ -405,16 +405,48 @@ body {
   padding: 0;
 }
 
-.cat-left {
-  top: 39%;
-  left: 19%;
+.ornament-hero {
+  top: 15%;
+  left: 50%;
+  margin-left: -34px;
+  z-index: 8;
+  animation: swayLeft 4.0s ease-in-out infinite;
+}
+
+.cat-pos-1 {
+  top: 32%;
+  left: 24%;
   animation: swayLeft 4.2s ease-in-out infinite;
 }
 
-.cat-right {
-  top: 52%;
-  right: 17%;
-  animation: swayRight 4.6s ease-in-out infinite;
+.cat-pos-2 {
+  top: 33%;
+  right: 22%;
+  animation: swayRight 4.5s ease-in-out infinite;
+}
+
+.cat-pos-3 {
+  top: 50%;
+  left: 14%;
+  animation: swayRight 4.3s ease-in-out infinite;
+}
+
+.cat-pos-4 {
+  top: 51%;
+  right: 13%;
+  animation: swayLeft 4.7s ease-in-out infinite;
+}
+
+.cat-pos-5 {
+  top: 66%;
+  left: 20%;
+  animation: swayLeft 4.4s ease-in-out infinite;
+}
+
+.cat-pos-6 {
+  top: 66%;
+  right: 19%;
+  animation: swayRight 4.1s ease-in-out infinite;
 }
 
 @keyframes swayLeft {
@@ -439,35 +471,45 @@ body {
 
 .ornament-hook {
   width: 2px;
-  height: 14px;
+  height: 11px;
   background: linear-gradient(180deg, #ffe07a, #d4a338);
   display: block;
 }
 
 .ornament-bow {
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   line-height: 1;
   margin-top: -5px;
-  margin-bottom: -6px;
+  margin-bottom: -5px;
   z-index: 2;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
 .ornament-frame {
-  width: 82px;
-  height: 82px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
-  padding: 3.5px;
+  padding: 3px;
   background: linear-gradient(145deg, #fff6c9, #ffcf5c, #ff8fb8);
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.4),
-    0 0 18px rgba(255, 214, 120, 0.55);
+    0 0 16px rgba(255, 214, 120, 0.55);
   overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.frame-hero {
+  width: 68px;
+  height: 68px;
+  padding: 3.5px;
+  background: linear-gradient(145deg, #fffbe0, #ffd45e, #ff7aa8);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.42),
+    0 0 22px rgba(255, 196, 150, 0.78);
+}
+
 .cat-ornament:hover .ornament-frame {
-  transform: scale(1.1);
+  transform: scale(1.12);
   box-shadow:
     0 10px 26px rgba(0, 0, 0, 0.45),
     0 0 26px rgba(255, 224, 140, 0.9);
@@ -480,6 +522,88 @@ body {
   object-fit: cover;
   object-position: center 25%;
   display: block;
+}
+
+.frame-crop img {
+  object-position: center 48%;
+  transform: scale(1.24);
+}
+
+/* 2 Animated Striped Tabby Cats Running Around the Tree */
+.running-cat {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  width: 72px;
+  height: 54px;
+  margin-left: -36px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  will-change: transform;
+}
+
+.running-cat.is-visible {
+  opacity: 1;
+}
+
+.tabby-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: catBounce 0.34s ease-in-out infinite alternate;
+}
+
+@keyframes catBounce {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+.tabby-svg .leg-front {
+  transform-origin: 64px 55px;
+  animation: legRunFront 0.34s ease-in-out infinite alternate;
+}
+
+.tabby-svg .leg-back {
+  transform-origin: 32px 55px;
+  animation: legRunBack 0.34s ease-in-out infinite alternate;
+}
+
+.tabby-svg .cat-tail {
+  transform-origin: 22px 44px;
+  animation: tailWag 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes legRunFront {
+  0% {
+    transform: rotate(-18deg);
+  }
+  100% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes legRunBack {
+  0% {
+    transform: rotate(18deg);
+  }
+  100% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes tailWag {
+  0% {
+    transform: rotate(-10deg);
+  }
+  100% {
+    transform: rotate(12deg);
+  }
 }
 
 /* Cute Gift Boxes under tree */
@@ -839,15 +963,22 @@ body {
   }
 
   .ornament-frame {
-    width: 66px;
-    height: 66px;
+    width: 52px;
+    height: 52px;
   }
 
-  .cat-left {
-    left: 16%;
+  .frame-hero {
+    width: 58px;
+    height: 58px;
   }
 
-  .cat-right {
-    right: 14%;
+  .ornament-hero {
+    margin-left: -29px;
+  }
+
+  .running-cat {
+    width: 58px;
+    height: 44px;
+    margin-left: -29px;
   }
 }

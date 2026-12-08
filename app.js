@@ -201,6 +201,27 @@
       sparkleCtx.restore();
     }
 
+    // 2 Striped Tabby Cats orbiting around the tree
+    const runningCats = [
+      { el: document.getElementById("runningCat1"), offset: 0 },
+      { el: document.getElementById("runningCat2"), offset: Math.PI },
+    ];
+    const tSec = performance.now() * 0.001;
+    const orbitRx = Math.min(185, width * 0.42);
+    const orbitRy = 22;
+
+    for (const item of runningCats) {
+      if (!item.el) continue;
+      const angle = tSec * 1.15 + item.offset;
+      const x = Math.cos(angle) * orbitRx;
+      const y = Math.sin(angle) * orbitRy;
+      const facing = Math.sin(angle) >= 0 ? -1 : 1; // face left on front arc, right on back arc
+      const depthScale = 0.78 + 0.24 * ((Math.sin(angle) + 1) * 0.5);
+
+      item.el.style.zIndex = Math.sin(angle) >= 0 ? "12" : "1";
+      item.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scaleX(${facing}) scale(${depthScale.toFixed(3)})`;
+    }
+
     requestAnimationFrame(animate);
   }
   requestAnimationFrame(animate);
@@ -382,6 +403,7 @@
     const baubles = Array.from(document.querySelectorAll(".tree-bauble"));
     const lights = Array.from(document.querySelectorAll(".fairy-light-wrap"));
     const cats = Array.from(document.querySelectorAll(".cat-ornament"));
+    const runningCats = Array.from(document.querySelectorAll(".running-cat"));
     const gifts = Array.from(document.querySelectorAll(".gifts-row .gift"));
     const star = document.getElementById("starTopper");
     const wish = document.querySelector(".wish-card");
@@ -393,6 +415,7 @@
       ...baubles,
       ...lights,
       ...cats,
+      ...runningCats,
       ...gifts,
       star,
       wish,
@@ -442,32 +465,33 @@
       });
     });
 
-    // 5. Cute Cat Ornaments hang & swing in (4.8s -> 5.3s)
+    // 5. Cute Cat Ornaments hang & swing in (4.8s -> 6.0s)
     cats.forEach((cat, i) => {
-      scheduleBuild(4850 + i * 420, () => {
+      scheduleBuild(4800 + i * 190, () => {
         cat.classList.add("is-visible");
-        burstOnElement(cat, 24);
+        burstOnElement(cat, 18);
       });
     });
 
-    // 6. Gift boxes bounce in under the tree (5.5s -> 5.9s)
+    // 6. Gift boxes bounce in under the tree (6.0s -> 6.4s)
     gifts.forEach((gift, i) => {
-      scheduleBuild(5500 + i * 180, () => {
+      scheduleBuild(6000 + i * 160, () => {
         gift.classList.add("is-visible");
         burstOnElement(gift, 12);
       });
     });
 
-    // 7. Brightest Star (Girl's Photo) bursts at the crown (6.2s)
-    scheduleBuild(6200, () => {
+    // 7. Brightest Star (Girl's Photo) bursts at the crown (6.6s)
+    scheduleBuild(6600, () => {
       if (star) {
         star.classList.add("is-visible");
         burstOnElement(star, 60);
       }
     });
 
-    // 8. Wish card reveals (6.8s)
-    scheduleBuild(6800, () => {
+    // 8. 2 Striped Tabby Cats start running around the tree & wish card reveals (7.0s)
+    scheduleBuild(7000, () => {
+      runningCats.forEach((rc) => rc.classList.add("is-visible"));
       if (wish) wish.classList.add("is-visible");
     });
   }
